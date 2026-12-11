@@ -59,3 +59,35 @@ test('進場動畫的隱藏狀態只在 JS 啟用時生效', () => {
     }
   }
 });
+
+function section(id) {
+  const start = html.indexOf(`<section id="${id}"`);
+  return html.slice(start, html.indexOf('</section>', start));
+}
+
+test('經歷只列角色、期間與一句成果，細節集中在代表專案', () => {
+  const exp = section('experience');
+  const items = exp.match(/class="timeline-item/g) ?? [];
+  assert.equal(items.length, 3);
+  for (const name of ['LLM 藍隊防禦專題', 'DocAI', '國樂社']) assert.ok(exp.includes(name), `經歷缺少「${name}」`);
+  const timeline = exp.slice(exp.indexOf('<ol class="timeline"'), exp.indexOf('</ol>'));
+  assert.ok(!timeline.includes('class="bullets"'), '經歷不應再有條列細節');
+  assert.ok(!timeline.includes('class="tags"'), '技術標籤應放在代表專案');
+});
+
+test('工作坊與課堂實作收在「其他學習經歷」', () => {
+  const exp = section('experience');
+  const other = exp.slice(exp.indexOf('其他學習經歷'));
+  assert.ok(exp.includes('其他學習經歷'));
+  for (const text of ['AI／LLM 技術工作坊', 'CNN', 'Docling', 'OCR', 'IDP']) {
+    assert.ok(other.includes(text), `其他學習經歷缺少「${text}」`);
+  }
+});
+
+test('藍隊防禦專案保留使用技術', () => {
+  const projects = section('projects');
+  const blue = projects.slice(0, projects.indexOf('MLOps 模型整合治理平台'));
+  for (const tech of ['React', 'FastAPI', 'PostgreSQL', 'Presidio', 'mmBERT', 'Ollama', 'Docker']) {
+    assert.ok(blue.includes(`<li>${tech}</li>`), `藍隊防禦專案缺少技術「${tech}」`);
+  }
+});

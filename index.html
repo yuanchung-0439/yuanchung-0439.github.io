@@ -116,6 +116,9 @@
             <p>任何單一偵測方法都有極限。實務上要多層防護，並在自動判斷信心不足時交給人工審查；審查過的問答再整理成黃金資料集，回饋給模型微調，讓防禦越用越準。</p>
           </div>
         </div>
+        <ul class="tags" aria-label="使用技術">
+          <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
+        </ul>
       </article>
 
       <article class="project reveal">
@@ -180,15 +183,7 @@
           <div class="timeline-body">
             <h3>LLM 藍隊防禦專題</h3>
             <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-            <p>建置可在企業內網離線部署的 LLM 安全防護平台，在使用者輸入與模型輸出兩端掃描個資外洩與提示注入攻擊。</p>
-            <ul class="bullets">
-              <li>規劃前端、後端、資料庫與偵測服務的系統架構，把個資偵測、提示注入偵測與本地模型服務（Ollama）整合成完整的防護流程。</li>
-              <li>設計高風險內容的人工審查流程，由管理員決定放行、修改或拒答。</li>
-              <li>負責系統測試，並以 Docker 完成容器化與一鍵離線部署。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
-            </ul>
+            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 安全防護平台，正常中文誤判由 85 句降至 2 句，提示注入攔截 51／53。</p>
           </div>
         </li>
         <li class="timeline-item reveal">
@@ -196,52 +191,32 @@
           <div class="timeline-body">
             <h3>產學合作計畫－次世代 DocAI 系統開發</h3>
             <p class="timeline-meta">模型運維組成員｜2026.04 – 2026.11</p>
-            <ul class="bullets">
-              <li>開發 MLOps 模型整合治理平台，以 MLflow 記錄實驗參數與評估指標，並整合模型評估與微調訓練功能。</li>
-              <li>記錄基礎模型、訓練參數與衍生版本之間的關係，讓模型版本可追溯、評估結果能在相同條件下比較。</li>
-              <li>導入自動超參數優化與排程；計畫初期整理平台 API 文件，並以 LangFlow 建立 LLM 工作流程。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>MLflow</li><li>LangFlow</li><li>微調訓練</li><li>超參數優化</li>
-            </ul>
+            <p class="timeline-summary">開發 MLOps 模型整合治理平台，讓模型版本可追溯、評估結果可在相同條件下比較。</p>
           </div>
         </li>
         <li class="timeline-item reveal">
           <span class="timeline-state">|ψ₃⟩</span>
           <div class="timeline-body">
-            <h3>AI／LLM 技術工作坊</h3>
-            <p class="timeline-meta">研習學員｜2026.02（7 天密集課程）</p>
-            <ul class="bullets">
-              <li>實作 LLM 推論、vLLM、LangChain 與 LangGraph 工作流程設計。</li>
-              <li>學習 RAG 與 Human-in-the-loop 流程設計，完成摘要生成器等實作。</li>
-              <li>學習智慧文件處理（IDP）流程，以 Docling 解析文件版面，並結合 OCR 擷取掃描文件中的文字。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>vLLM</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>IDP</li><li>Docling</li><li>OCR</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₄⟩</span>
-          <div class="timeline-body">
-            <h3>深度學習課程－CNN 影像分類</h3>
-            <p class="timeline-meta">課堂實作</p>
-            <ul class="bullets">
-              <li>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₅⟩</span>
-          <div class="timeline-body">
             <h3>國樂社</h3>
             <p class="timeline-meta">團長兼學生指揮</p>
-            <ul class="bullets">
-              <li>負責樂曲詮釋、練習安排與公演籌劃，並協調各聲部之間不同的詮釋意見。</li>
-            </ul>
+            <p class="timeline-summary">負責樂曲詮釋、練習安排與公演籌劃；各聲部對詮釋意見不同時，由我居中協調、整合成全團一致的方向。</p>
           </div>
         </li>
       </ol>
+
+      <div class="learning reveal">
+        <h3>其他學習經歷</h3>
+        <dl class="learning-list">
+          <div>
+            <dt>AI／LLM 技術工作坊<small>2026.02・7 天密集課程</small></dt>
+            <dd>實作 vLLM 推論、LangChain 與 LangGraph 工作流程、RAG 與 Human-in-the-loop，完成摘要生成器；另學習智慧文件處理（IDP），以 Docling 解析文件版面並結合 OCR 擷取文字。</dd>
+          </div>
+          <div>
+            <dt>深度學習課程－CNN 影像分類<small>課堂實作</small></dt>
+            <dd>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
 
