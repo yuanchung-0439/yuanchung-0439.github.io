@@ -733,6 +733,53 @@ h4 {
   overflow-wrap: anywhere;
 }
 
+/* MLOps 流程與重點 */
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.pipeline-step {
+  padding: 8px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 10px;
+  background: rgba(94, 234, 212, 0.06);
+  color: var(--ink-strong);
+  font-size: 0.9rem;
+}
+
+.pipeline-arrow {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature {
+  padding: 18px 20px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: rgba(7, 11, 20, 0.5);
+}
+
+.feature h4 {
+  margin-bottom: 8px;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
 /* 學歷 */
 
 .edu {
@@ -937,6 +984,20 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pipeline-arrow {
+    transform: rotate(90deg);
+    align-self: center;
+  }
+
   .periodic {
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     gap: 8px;
@@ -1035,7 +1096,9 @@ h4 {
   .edu,
   .result,
   .metric,
-  .element {
+  .element,
+  .feature,
+  .pipeline-step {
     background: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

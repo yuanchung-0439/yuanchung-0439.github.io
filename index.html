@@ -223,8 +223,36 @@
           <h3>MLOps 模型整合治理平台</h3>
           <p class="project-meta">產學合作－次世代 DocAI 系統開發｜模型運維組｜2026.04 – 至今</p>
         </div>
-        <p>把實驗追蹤、模型評估與微調訓練整合到同一個平台。每個衍生模型都能追溯到它的基礎模型與訓練參數，評估結果能在相同條件下比較，不再散落在各自的筆記與資料夾裡。</p>
-        <p>開發時我先讀官方文件，再逐一測試 API，釐清各工具的串接方式；也因此理解到，一個完整的 AI 系統除了模型，還有實驗追蹤、版本管理與部署維運這些環節。</p>
+        <p>模型經過多次微調後，常常說不清楚目前用的是哪一版、它從哪個版本衍生、用了哪些參數，不同版本的評估結果也難以放在一起比較。這個平台把實驗追蹤、模型評估與微調訓練整合在一起，讓每一個模型版本從怎麼產生到表現如何，都有完整紀錄。</p>
+
+        <div class="pipeline" aria-label="平台流程">
+          <span class="pipeline-step">基礎模型＋資料＋訓練參數</span>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-step">微調訓練／超參數搜尋</span>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-step">MLflow 記錄參數與指標</span>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-step">版本譜系＋評估比較</span>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <h4>模型版本可追溯</h4>
+            <p>記錄每次微調使用的基礎模型、訓練參數與產生的新版本，串成版本之間的衍生關係。任何一個模型都能回頭查到它是怎麼來的。</p>
+          </div>
+          <div class="feature">
+            <h4>實驗與評估追蹤</h4>
+            <p>整合 MLflow 的實驗追蹤與模型評估，每次實驗的訓練參數與評估指標都會自動記錄，並能在相同評估條件下比較不同版本的表現。</p>
+          </div>
+          <div class="feature">
+            <h4>自動超參數優化與排程</h4>
+            <p>學習率、Batch Size 等超參數不再手動逐一修改重跑；平台依設定自動排程並執行多組訓練任務，減少人工反覆操作。</p>
+          </div>
+          <div class="feature">
+            <h4>API 文件與 LLM 工作流程</h4>
+            <p>計畫初期整理平台 API 文件，釐清各模組的介面與串接方式，並以 LangFlow 建立大型語言模型工作流程。</p>
+          </div>
+        </div>
         <ul class="tags" aria-label="使用技術">
           <li>MLflow</li><li>模型評估</li><li>微調訓練</li><li>超參數優化與排程</li><li>LangFlow</li>
         </ul>
