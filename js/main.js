@@ -1,9 +1,12 @@
 import { initParticles } from './particles.js';
+import { initVideos } from './video.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const canvas = document.getElementById('quantum-field');
 if (canvas) initParticles(canvas);
+
+initVideos();
 
 // 區塊進入畫面時淡入
 const revealItems = document.querySelectorAll('.reveal');

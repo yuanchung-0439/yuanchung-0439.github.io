@@ -18,6 +18,7 @@
 index.html              頁面內容
 css/style.css           主題、響應式與列印樣式
 js/particles.js         糾纏粒子（純函式 + Canvas 繪製）
+js/video.js             影片點擊後才載入 YouTube 播放器
 js/main.js              捲動進場、導覽列高亮
 tests/                  內容檢查與粒子邏輯的單元測試
 ```
