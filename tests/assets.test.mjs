@@ -14,7 +14,7 @@ test('assetVersion 依內容產生固定長度的版本碼', () => {
 // 版本碼跟著內容變動，瀏覽器就不會拿新的 HTML 搭配快取裡舊的 CSS／JS
 test('main.js 引用的模組帶有最新版本碼', () => {
   const main = read('js/main.js');
-  for (const mod of ['particles.js', 'video.js']) {
+  for (const mod of ['particles.js', 'video.js', 'tabs.js']) {
     const v = assetVersion(read(`js/${mod}`));
     assert.ok(main.includes(`'./${mod}?v=${v}'`), `main.js 的 ${mod} 版本碼過期，請執行 npm run stamp`);
   }

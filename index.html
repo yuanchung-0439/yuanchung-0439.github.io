@@ -11,9 +11,9 @@
   <meta property="og:description" content="大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=b23ca325">
+  <link rel="stylesheet" href="css/style.css?v=6c80175e">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="module" src="js/main.js?v=3e7dc5ea"></script>
+  <script type="module" src="js/main.js?v=4f6fbd3d"></script>
 </head>
 <body>
   <canvas id="quantum-field" aria-hidden="true"></canvas>
@@ -56,6 +56,29 @@
       <a class="scroll-hint" href="#projects" aria-label="往下捲動"><span></span></a>
     </section>
 
+    <section id="overview" class="overview" aria-label="重點總覽">
+      <a class="tile" href="#project-blue">
+        <span class="tile-value">85 → 2</span>
+        <span class="tile-label">正常中文誤判句數（共 218 句）</span>
+        <span class="tile-source">LLM 藍隊防禦專題</span>
+      </a>
+      <a class="tile" href="#project-mlops">
+        <span class="tile-value">MLflow</span>
+        <span class="tile-label">模型版本可追溯的訓練平台，附操作影片</span>
+        <span class="tile-source">產學合作 DocAI</span>
+      </a>
+      <a class="tile" href="#awards-competitions">
+        <span class="tile-value"><span data-count-of="competition">3</span> 項</span>
+        <span class="tile-label">競賽成績</span>
+        <span class="tile-source">查看名次與日期</span>
+      </a>
+      <a class="tile" href="#awards-certs">
+        <span class="tile-value"><span data-count-of="cert">3</span> 張</span>
+        <span class="tile-label">專業證照</span>
+        <span class="tile-source">查看發證單位</span>
+      </a>
+    </section>
+
     <section id="projects" class="section">
       <header class="section-head reveal">
         <span class="section-index">01</span>
@@ -63,7 +86,13 @@
         <p class="section-sub">Entangled Systems</p>
       </header>
 
-      <article class="project reveal">
+      <div class="tabs reveal" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="代表專案">
+          <button type="button" role="tab" id="tab-project-blue" aria-controls="project-blue" aria-selected="true">LLM 藍隊防禦</button>
+          <button type="button" role="tab" id="tab-project-mlops" aria-controls="project-mlops" aria-selected="false" tabindex="-1">MLOps 平台</button>
+        </div>
+
+      <article class="project" id="project-blue" role="tabpanel" aria-labelledby="tab-project-blue">
         <div class="project-head">
           <h3>LLM 藍隊防禦：企業內網 LLM 安全防護平台</h3>
           <p class="project-meta">大學專題｜組長｜2025.09 – 2026.11</p>
@@ -123,7 +152,7 @@
         </ul>
       </article>
 
-      <article class="project reveal">
+      <article class="project" id="project-mlops" role="tabpanel" aria-labelledby="tab-project-mlops">
         <div class="project-head">
           <h3>MLOps 模型整合治理平台</h3>
           <p class="project-meta">產學合作－次世代 DocAI 系統開發｜模型運維組｜2026.04 – 2026.11</p>
@@ -171,6 +200,7 @@
           <li>MLflow</li><li>模型評估</li><li>微調訓練</li><li>超參數優化與排程</li><li>LangFlow</li>
         </ul>
       </article>
+      </div>
     </section>
 
     <section id="experience" class="section">
@@ -231,11 +261,16 @@
 
       <p class="sample-note reveal" data-sample>目前為版面預覽用的範例資料</p>
 
-      <div class="awards reveal">
-        <div class="awards-col">
-          <h3>競賽</h3>
-          <!-- 新增競賽：複製一個 <li class="competition">；正式資料不要加 data-sample -->
-          <ol class="award-list">
+      <div class="tabs awards reveal" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="競賽與證照">
+          <button type="button" role="tab" id="tab-awards-competitions" aria-controls="awards-competitions" aria-selected="true">競賽 <span class="tab-count" data-count-of="competition">3</span></button>
+          <button type="button" role="tab" id="tab-awards-certs" aria-controls="awards-certs" aria-selected="false" tabindex="-1">證照 <span class="tab-count" data-count-of="cert">3</span></button>
+        </div>
+
+        <div class="awards-panel" id="awards-competitions" role="tabpanel" aria-labelledby="tab-awards-competitions">
+          <h3 class="panel-title">競賽</h3>
+          <!-- 新增競賽：複製下方任一筆再修改；正式資料拿掉範例標記屬性。超過 4 筆會自動收合，總覽與分頁上的數量記得一起改 -->
+          <ol class="award-list" data-collapse="4">
             <li class="competition" data-sample>
               <span class="competition-award">佳作</span>
               <div class="award-body">
@@ -263,10 +298,10 @@
           </ol>
         </div>
 
-        <div class="awards-col">
-          <h3>證照</h3>
-          <!-- 新增證照：複製一個 <li class="cert">；正式資料不要加 data-sample -->
-          <ul class="award-list">
+        <div class="awards-panel" id="awards-certs" role="tabpanel" aria-labelledby="tab-awards-certs">
+          <h3 class="panel-title">證照</h3>
+          <!-- 新增證照：複製下方任一筆再修改；正式資料拿掉範例標記屬性。超過 4 筆會自動收合，總覽與分頁上的數量記得一起改 -->
+          <ul class="award-list" data-collapse="4">
             <li class="cert" data-sample>
               <div class="award-body">
                 <h4 class="cert-name">範例證照：雲端架構助理認證</h4>

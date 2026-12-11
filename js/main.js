@@ -1,4 +1,5 @@
 import { initParticles } from './particles.js?v=9707f12f';
+import { initTabs, initPanelLinks, initCollapsible } from './tabs.js?v=62a4bb1e';
 import { initVideos } from './video.js?v=70559279';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,6 +8,9 @@ const canvas = document.getElementById('quantum-field');
 if (canvas) initParticles(canvas);
 
 initVideos();
+initTabs();
+initCollapsible();
+initPanelLinks();
 
 // 區塊進入畫面時淡入
 const revealItems = document.querySelectorAll('.reveal');

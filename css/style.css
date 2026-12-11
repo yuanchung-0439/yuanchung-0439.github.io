@@ -192,8 +192,8 @@ ul, ol, dl {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 78vh;
+  min-height: 78svh;
   max-width: var(--max);
   margin: 0 auto;
   padding: calc(var(--header-h) + 40px) 20px 96px;
@@ -663,6 +663,114 @@ h4 {
   gap: 32px;
 }
 
+/* 重點總覽 */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: rgba(11, 18, 34, 0.86);
+  color: var(--ink);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.tile:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.tile-value {
+  color: var(--ink-strong);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tile:first-child .tile-value {
+  color: var(--cyan);
+}
+
+.tile-label {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.tile-source {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* 分頁 */
+
+.tab-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: rgba(11, 18, 34, 0.86);
+}
+
+.no-js .tab-list {
+  display: none;
+}
+
+[role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+[role="tab"]:hover {
+  color: var(--ink-strong);
+}
+
+[role="tab"][aria-selected="true"] {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+.tab-count {
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+[aria-selected="true"] .tab-count {
+  background: rgba(7, 11, 20, 0.2);
+}
+
 /* 競賽與證照 */
 
 .sample-note {
@@ -671,22 +779,46 @@ h4 {
   font-size: 0.85rem;
 }
 
-.awards {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 0 48px;
-  padding: 28px 32px;
+.awards-panel {
+  padding: 8px 32px 24px;
   border: 1px solid var(--panel-border);
   border-radius: calc(var(--radius) + 4px);
   background: rgba(11, 18, 34, 0.86);
 }
 
-.awards-col h3 {
-  padding-bottom: 12px;
+.awards-panel + .awards-panel {
+  margin-top: 16px;
+}
+
+.panel-title {
+  padding: 16px 0 12px;
   border-bottom: 1px solid var(--panel-border);
   color: var(--ink-strong);
   font-size: 1.05rem;
   letter-spacing: 0.08em;
+}
+
+/* 有分頁時標題由分頁按鈕代替 */
+.js .panel-title {
+  display: none;
+}
+
+.show-all {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px dashed var(--panel-border);
+  border-radius: 10px;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.show-all:hover {
+  border-color: var(--cyan);
 }
 
 .award-list {
@@ -1030,8 +1162,7 @@ h4 {
 @media (max-width: 900px) {
   .edu,
   .project-cols,
-  .learning-list,
-  .awards {
+  .learning-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1039,7 +1170,8 @@ h4 {
     gap: 28px;
   }
 
-  .results {
+  .results,
+  .overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1146,16 +1278,31 @@ h4 {
     gap: 12px;
   }
 
-  .awards {
-    padding: 4px 18px 20px;
+  .awards-panel {
+    padding: 4px 18px 18px;
   }
 
-  .awards-col h3 {
-    margin-top: 20px;
+  .overview {
+    gap: 10px;
+    padding: 0 16px;
   }
 
-  .awards-col + .awards-col h3 {
-    margin-top: 36px;
+  .tile {
+    padding: 16px;
+  }
+
+  .tile-value {
+    font-size: 1.4rem;
+  }
+
+  .tab-list {
+    display: flex;
+  }
+
+  [role="tab"] {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 10px;
   }
 
   .competition {
@@ -1249,8 +1396,18 @@ h4 {
   .scroll-hint,
   .hero-actions .btn--ghost,
   .entangle,
-  .video {
+  .video,
+  .tab-list,
+  .show-all {
     display: none !important;
+  }
+
+  [role="tabpanel"][hidden] {
+    display: block !important;
+  }
+
+  .award-list > [hidden] {
+    display: grid !important;
   }
 
   .hero {
@@ -1288,7 +1445,8 @@ h4 {
   .result,
   .feature,
   .learning-list > div,
-  .awards,
+  .awards-panel,
+  .tile,
   .skill-list li,
   .pipeline-step {
     background: none;

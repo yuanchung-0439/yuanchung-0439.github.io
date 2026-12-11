@@ -23,7 +23,7 @@ function stamp(text, path, version) {
 export function stampAll() {
   // 先更新 main.js 內的模組版本，main.js 本身的版本碼才會反映這次變動
   let main = read('js/main.js');
-  for (const mod of ['particles.js', 'video.js']) {
+  for (const mod of ['particles.js', 'video.js', 'tabs.js']) {
     main = stamp(main, `./${mod}`, assetVersion(read(`js/${mod}`)));
   }
   write('js/main.js', main);
