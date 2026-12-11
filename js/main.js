@@ -49,3 +49,16 @@ if ('IntersectionObserver' in window) {
 window.addEventListener('beforeprint', () => {
   revealItems.forEach((el) => el.classList.add('is-visible'));
 });
+
+// 頁尾太短，進不了判定範圍；捲到底時直接標示「聯絡」
+window.addEventListener(
+  'scroll',
+  () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const contact = navLinks.get('contact');
+    if (!atBottom || !contact) return;
+    navLinks.forEach((a) => a.removeAttribute('aria-current'));
+    contact.setAttribute('aria-current', 'true');
+  },
+  { passive: true },
+);

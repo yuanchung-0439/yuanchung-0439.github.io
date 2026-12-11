@@ -365,44 +365,28 @@ h4 {
   font-size: 1.05rem;
 }
 
-.metrics {
+.focus {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   list-style: none;
 }
 
-.metric {
-  position: relative;
+.focus li {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 22px;
+  gap: 14px;
+  padding: 14px 18px;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
+  border-left: 3px solid var(--cyan);
+  border-radius: 10px;
   background: var(--panel);
-  overflow: hidden;
-}
-
-.metric::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: linear-gradient(var(--cyan), var(--violet));
-}
-
-.metric-value {
   color: var(--ink-strong);
-  font-family: var(--font-mono);
-  font-size: 1.8rem;
-  font-weight: 700;
 }
 
-.metric-label {
-  color: var(--muted);
-  font-size: 0.9rem;
-  text-align: right;
+.focus span {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
 }
 
 /* 經歷時間軸 */
@@ -815,12 +799,6 @@ h4 {
   font-weight: 700;
 }
 
-/* 聯絡 */
-
-.contact p {
-  font-size: 1.1rem;
-}
-
 .site-footer {
   padding: 32px 20px 40px;
   border-top: 1px solid rgba(148, 163, 184, 0.08);
@@ -831,6 +809,16 @@ h4 {
 
 .site-footer p {
   margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-bottom: 14px;
+  list-style: none;
+  font-size: 0.95rem;
 }
 
 /* 進場動畫：只在 JS 啟用時隱藏，避免 JS 失敗時內容消失 */
@@ -995,7 +983,6 @@ h4 {
     transform: rotate(90deg);
     align-self: center;
   }
-
 }
 
 @keyframes flow-vertical {
@@ -1081,7 +1068,7 @@ h4 {
   .project,
   .edu,
   .result,
-  .metric,
+  .focus li,
   .feature,
   .skill-list li,
   .pipeline-step {
