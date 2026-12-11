@@ -1,5 +1,5 @@
-import { initParticles } from './particles.js';
-import { initVideos } from './video.js';
+import { initParticles } from './particles.js?v=9707f12f';
+import { initVideos } from './video.js?v=70559279';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
