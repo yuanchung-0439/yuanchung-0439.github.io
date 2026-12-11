@@ -66,6 +66,15 @@ export function step(particles, width, height, pointer, dt = 1) {
   }
 }
 
+export function rescale(particles, fromWidth, fromHeight, toWidth, toHeight) {
+  const sx = fromWidth ? toWidth / fromWidth : 1;
+  const sy = fromHeight ? toHeight / fromHeight : 1;
+  for (const p of particles) {
+    p.x = Math.min(toWidth, Math.max(0, p.x * sx));
+    p.y = Math.min(toHeight, Math.max(0, p.y * sy));
+  }
+}
+
 export function shouldAnimate({ reducedMotion, hidden }) {
   return !reducedMotion && !hidden;
 }
@@ -142,6 +151,8 @@ export function initParticles(canvas) {
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const prevWidth = width;
+    const prevHeight = height;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
@@ -149,7 +160,13 @@ export function initParticles(canvas) {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    particles = createParticles(particleCount(width, height), width, height);
+    // 手機捲動時網址列收合也會觸發 resize；數量不變就沿用原本的粒子，避免背景跳動
+    const count = particleCount(width, height);
+    if (particles.length === count) {
+      rescale(particles, prevWidth, prevHeight, width, height);
+    } else {
+      particles = createParticles(count, width, height);
+    }
     draw(ctx, particles, width, height);
   }
 

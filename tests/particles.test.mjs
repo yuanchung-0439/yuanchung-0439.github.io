@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { particleCount, createParticles, step, shouldAnimate } from '../js/particles.js';
+import { particleCount, createParticles, step, shouldAnimate, rescale } from '../js/particles.js';
 
 function seeded(seed = 42) {
   let s = seed;
@@ -63,4 +63,19 @@ test('shouldAnimate：減少動態效果或分頁隱藏時不播放動畫', () =
   assert.equal(shouldAnimate({ reducedMotion: true, hidden: false }), false);
   assert.equal(shouldAnimate({ reducedMotion: false, hidden: true }), false);
   assert.equal(shouldAnimate({ reducedMotion: true, hidden: true }), false);
+});
+
+test('rescale：視窗高度改變時保留原本的粒子，只按比例移動位置', () => {
+  const ps = createParticles(4, 375, 700, seeded());
+  ps[0].x = 300; ps[0].y = 350;
+  const before = ps.map((p) => ({ ...p }));
+  rescale(ps, 375, 700, 375, 812);
+  assert.equal(ps.length, 4);
+  assert.equal(ps[0].x, 300);
+  assert.equal(ps[0].y, 406);
+  ps.forEach((p, i) => {
+    assert.equal(p.partner, before[i].partner);
+    assert.equal(p.vx, before[i].vx);
+    assert.ok(p.y >= 0 && p.y <= 812);
+  });
 });
