@@ -27,7 +27,17 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
   revealItems.forEach((el) => revealObserver.observe(el));
 }
 
-// 導覽列標示目前所在區塊
+// 導覽列標示目前所在區塊；窄螢幕上導覽列可橫向捲動，順便把目前項目捲進可見範圍
+const nav = document.querySelector('.site-nav');
+function setCurrent(link) {
+  if (!link) return;
+  navLinks.forEach((a) => a.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'true');
+  if (nav && nav.scrollWidth > nav.clientWidth) {
+    nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+  }
+}
+
 const navLinks = new Map(
   [...document.querySelectorAll('.site-nav a')].map((a) => [a.getAttribute('href').slice(1), a]),
 );
@@ -36,8 +46,7 @@ if ('IntersectionObserver' in window) {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        navLinks.forEach((a) => a.removeAttribute('aria-current'));
-        navLinks.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        setCurrent(atBottom() ? navLinks.get('contact') : navLinks.get(entry.target.id));
       }
     },
     { rootMargin: '-45% 0px -50% 0px' },
@@ -54,14 +63,14 @@ window.addEventListener('beforeprint', () => {
 });
 
 // 頁尾太短，進不了判定範圍；捲到底時直接標示「聯絡」
+function atBottom() {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+}
+
 window.addEventListener(
   'scroll',
   () => {
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const contact = navLinks.get('contact');
-    if (!atBottom || !contact) return;
-    navLinks.forEach((a) => a.removeAttribute('aria-current'));
-    contact.setAttribute('aria-current', 'true');
+    if (atBottom()) setCurrent(navLinks.get('contact'));
   },
   { passive: true },
 );

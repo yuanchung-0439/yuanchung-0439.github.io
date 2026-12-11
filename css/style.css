@@ -1186,6 +1186,15 @@ h4 {
     grid-column: 1 / -1;
   }
 
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: 6px 7px;
+    font-size: 0.8rem;
+  }
+
   .features {
     grid-template-columns: minmax(0, 1fr);
   }
