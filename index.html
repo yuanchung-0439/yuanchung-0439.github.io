@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鍾鎮遠｜LLM 地端部署 × MLOps</title>
+  <meta name="description" content="鍾鎮遠，國立臺中科技大學資訊工程學系。專注於大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="鍾鎮遠｜LLM 地端部署 × MLOps">
+  <meta property="og:description" content="大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
+  <meta property="og:url" content="https://yuanchung-0439.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="quantum-field" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#about">跳到主要內容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#hero" aria-label="回到頁首">
+      <span class="brand-dot brand-dot--a"></span><span class="brand-dot brand-dot--b"></span>
+      <span class="brand-text">ZY</span>
+    </a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="#about">關於</a>
+      <a href="#experience">經歷</a>
+      <a href="#projects">專案</a>
+      <a href="#skills">技能</a>
+      <a href="#education">學歷</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <p class="hero-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
+      <h1 class="hero-name">鍾鎮遠</h1>
+      <p class="hero-name-en">CHUNG ZHEN YUAN</p>
+      <p class="hero-role">資訊工程學系 ｜ LLM 地端部署 × 系統整合 × MLOps</p>
+      <p class="hero-lead">把大型語言模型從實驗帶到能在企業內網穩定運作的系統：部署、防護、評估，一路做到可維運。</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="mailto:yuanchung0439@gmail.com">寫信給我</a>
+        <a class="btn" href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="#projects">看代表專案</a>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="往下捲動"><span></span></a>
+    </section>
+
+    <section id="about" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2>關於我</h2>
+        <p class="section-sub">Ground State</p>
+      </header>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>我具備大型語言模型地端部署、系統整合與 MLOps 平台開發的實作經驗。曾擔任 LLM 藍隊防禦專題組長，負責系統架構、人工審查流程與 Docker 離線部署；也在產學合作計畫中，以 MLflow 建置模型版本追溯與評估比較功能。</p>
+          <p>學陌生技術時，我習慣先讀官方文件，再動手驗證；遇到問題先釐清原因，再決定怎麼修；功能完成後，用測試資料確認結果。我相信一個能用的 AI 系統，除了模型本身，還需要實驗追蹤、版本管理與部署維運一起到位。</p>
+        </div>
+        <ul class="metrics reveal" aria-label="學業表現">
+          <li class="metric">
+            <span class="metric-value">90.58</span>
+            <span class="metric-label">歷年平均</span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">3／99</span>
+            <span class="metric-label">全系排名（前 3%）</span>
+          </li>
+          <li class="metric">
+            <span class="metric-value">100</span>
+            <span class="metric-label">演算法</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2>經歷</h2>
+        <p class="section-sub">Reaction Pathway</p>
+      </header>
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₁⟩</span>
+          <div class="timeline-body">
+            <h3>LLM 藍隊防禦專題</h3>
+            <p class="timeline-meta">組長（三人團隊）｜2025.09 – 至今</p>
+            <p>建置可在企業內網離線部署的 LLM 安全防護平台，在使用者輸入與模型輸出兩端掃描個資外洩與提示注入攻擊。</p>
+            <ul class="bullets">
+              <li>規劃前端、後端、資料庫與偵測服務的系統架構，把個資偵測、提示注入偵測與本地模型服務（Ollama）整合成完整的防護流程。</li>
+              <li>設計高風險內容的人工審查流程，由管理員決定放行、修改或拒答。</li>
+              <li>負責系統測試，並以 Docker 完成容器化與一鍵離線部署。</li>
+            </ul>
+            <ul class="tags" aria-label="使用技術">
+              <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₂⟩</span>
+          <div class="timeline-body">
+            <h3>產學合作計畫－次世代 DocAI 系統開發</h3>
+            <p class="timeline-meta">模型運維組成員｜2026.04 – 至今</p>
+            <ul class="bullets">
+              <li>開發 MLOps 模型整合治理平台，以 MLflow 記錄實驗參數與評估指標，並整合模型評估與微調訓練功能。</li>
+              <li>記錄基礎模型、訓練參數與衍生版本之間的關係，讓模型版本可追溯、評估結果能在相同條件下比較。</li>
+              <li>導入自動超參數優化與排程；計畫初期整理平台 API 文件，並以 LangFlow 建立 LLM 工作流程。</li>
+            </ul>
+            <ul class="tags" aria-label="使用技術">
+              <li>MLflow</li><li>LangFlow</li><li>微調訓練</li><li>超參數優化</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₃⟩</span>
+          <div class="timeline-body">
+            <h3>AI／LLM 技術工作坊</h3>
+            <p class="timeline-meta">研習學員｜2026.02（7 天密集課程）</p>
+            <ul class="bullets">
+              <li>實作 LLM 推論、vLLM、LangChain 與 LangGraph 工作流程設計。</li>
+              <li>學習 RAG 與 Human-in-the-loop 流程設計，完成摘要生成器等實作。</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₄⟩</span>
+          <div class="timeline-body">
+            <h3>深度學習課程－CNN 影像分類</h3>
+            <p class="timeline-meta">課堂實作</p>
+            <ul class="bullets">
+              <li>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₅⟩</span>
+          <div class="timeline-body">
+            <h3>國樂社</h3>
+            <p class="timeline-meta">團長兼學生指揮</p>
+            <ul class="bullets">
+              <li>負責樂曲詮釋、練習安排與公演籌劃，並協調各聲部之間不同的詮釋意見。</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2>代表專案</h2>
+        <p class="section-sub">Entangled Systems</p>
+      </header>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>LLM 藍隊防禦：企業內網 LLM 安全防護平台</h3>
+          <p class="project-meta">大學專題｜組長｜2025.09 – 至今</p>
+        </div>
+        <p>越來越多系統開始整合大型語言模型，但使用者與模型互動時，可能把個資、機密文件送進模型，或從回覆中外洩。這個平台從資料外洩防護（DLP）的概念出發，在<strong>輸入與輸出兩端</strong>同時掃描：兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都會進入同一套處置流程。</p>
+
+        <div class="entangle" aria-hidden="true">
+          <div class="entangle-node">
+            <span class="entangle-orb entangle-orb--in"></span>
+            <span class="entangle-label">輸入端<br><small>個資／注入／敏感詞</small></span>
+          </div>
+          <div class="entangle-link">
+            <span>人工審查・遮罩・阻擋</span>
+          </div>
+          <div class="entangle-node">
+            <span class="entangle-orb entangle-orb--out"></span>
+            <span class="entangle-label">輸出端<br><small>個資外洩掃描</small></span>
+          </div>
+        </div>
+
+        <ul class="results" aria-label="專案成果">
+          <li class="result">
+            <span class="result-value">85 → 2</span>
+            <span class="result-unit">2／218</span>
+            <span class="result-label">同一批正常中文句子的誤判數（改用多語模型 mmBERT）</span>
+          </li>
+          <li class="result">
+            <span class="result-value">51／53</span>
+            <span class="result-label">提示注入攻擊樣本攔截</span>
+          </li>
+          <li class="result">
+            <span class="result-value">47／47</span>
+            <span class="result-label">中文人名全部正確辨識</span>
+          </li>
+          <li class="result">
+            <span class="result-value">16</span>
+            <span class="result-label">種臺灣在地化個資規則（Presidio）</span>
+          </li>
+        </ul>
+
+        <div class="project-cols">
+          <div>
+            <h4>我負責的部分</h4>
+            <ul class="bullets">
+              <li><b>系統架構與整合：</b>規劃前後端、資料庫與偵測服務，串成完整防護流程。</li>
+              <li><b>人工審查流程：</b>高風險對話自動建立審查任務並標示風險等級，管理員可放行、修改或拒答，作為第二道防線。</li>
+              <li><b>測試與部署：</b>Docker 容器化、一鍵離線部署，不需網路或 VPN 也能運作。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>學到的事</h4>
+            <p>任何單一偵測方法都有極限。實務上要多層防護，並在自動判斷信心不足時交給人工審查；審查過的問答再整理成黃金資料集，回饋給模型微調，讓防禦越用越準。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>MLOps 模型整合治理平台</h3>
+          <p class="project-meta">產學合作－次世代 DocAI 系統開發｜模型運維組｜2026.04 – 至今</p>
+        </div>
+        <p>把實驗追蹤、模型評估與微調訓練整合到同一個平台。每個衍生模型都能追溯到它的基礎模型與訓練參數，評估結果能在相同條件下比較，不再散落在各自的筆記與資料夾裡。</p>
+        <p>開發時我先讀官方文件，再逐一測試 API，釐清各工具的串接方式；也因此理解到，一個完整的 AI 系統除了模型，還有實驗追蹤、版本管理與部署維運這些環節。</p>
+        <ul class="tags" aria-label="使用技術">
+          <li>MLflow</li><li>模型評估</li><li>微調訓練</li><li>超參數優化與排程</li><li>LangFlow</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">04</span>
+        <h2>技能</h2>
+        <p class="section-sub">Periodic Table of Skills</p>
+      </header>
+      <ul class="legend reveal" aria-label="技能分類">
+        <li data-group="lang">程式語言</li>
+        <li data-group="dl">深度學習</li>
+        <li data-group="llm">LLM 應用</li>
+        <li data-group="mlops">MLOps</li>
+        <li data-group="sec">LLM 安全</li>
+        <li data-group="ops">開發與部署</li>
+      </ul>
+      <ul class="periodic reveal">
+        <li class="element" data-group="lang"><span class="num">1</span><span class="sym">Py</span><span class="name">Python</span></li>
+        <li class="element" data-group="dl"><span class="num">2</span><span class="sym">Pt</span><span class="name">PyTorch</span></li>
+        <li class="element" data-group="dl"><span class="num">3</span><span class="sym">Tf</span><span class="name">TensorFlow</span></li>
+        <li class="element" data-group="dl"><span class="num">4</span><span class="sym">Ks</span><span class="name">Keras</span></li>
+        <li class="element" data-group="llm"><span class="num">5</span><span class="sym">Ol</span><span class="name">Ollama</span></li>
+        <li class="element" data-group="llm"><span class="num">6</span><span class="sym">Vl</span><span class="name">vLLM</span></li>
+        <li class="element" data-group="llm"><span class="num">7</span><span class="sym">Lc</span><span class="name">LangChain</span></li>
+        <li class="element" data-group="llm"><span class="num">8</span><span class="sym">Lg</span><span class="name">LangGraph</span></li>
+        <li class="element" data-group="llm"><span class="num">9</span><span class="sym">Lf</span><span class="name">LangFlow</span></li>
+        <li class="element" data-group="llm"><span class="num">10</span><span class="sym">Rg</span><span class="name">RAG</span></li>
+        <li class="element" data-group="mlops"><span class="num">11</span><span class="sym">Mf</span><span class="name">MLflow</span></li>
+        <li class="element" data-group="mlops"><span class="num">12</span><span class="sym">Ft</span><span class="name">微調訓練</span></li>
+        <li class="element" data-group="mlops"><span class="num">13</span><span class="sym">Hp</span><span class="name">超參數優化</span></li>
+        <li class="element" data-group="sec"><span class="num">14</span><span class="sym">Pr</span><span class="name">Presidio</span></li>
+        <li class="element" data-group="sec"><span class="num">15</span><span class="sym">Mb</span><span class="name">mmBERT</span></li>
+        <li class="element" data-group="sec"><span class="num">16</span><span class="sym">Gd</span><span class="name">LLM Guard</span></li>
+        <li class="element" data-group="ops"><span class="num">17</span><span class="sym">Dk</span><span class="name">Docker</span></li>
+        <li class="element" data-group="ops"><span class="num">18</span><span class="sym">Gt</span><span class="name">Git／GitHub</span></li>
+        <li class="element" data-group="ops"><span class="num">19</span><span class="sym">Lx</span><span class="name">Linux</span></li>
+        <li class="element" data-group="ops"><span class="num">20</span><span class="sym">Fa</span><span class="name">FastAPI</span></li>
+        <li class="element" data-group="ops"><span class="num">21</span><span class="sym">Re</span><span class="name">React</span></li>
+        <li class="element" data-group="ops"><span class="num">22</span><span class="sym">Pg</span><span class="name">PostgreSQL</span></li>
+      </ul>
+    </section>
+
+    <section id="education" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">05</span>
+        <h2>學歷</h2>
+        <p class="section-sub">Foundations</p>
+      </header>
+      <div class="edu reveal">
+        <div class="edu-head">
+          <h3>國立臺中科技大學 資訊工程學系</h3>
+          <p class="timeline-meta">2023.09 – 至今｜四年級在讀</p>
+          <p>歷年平均 <b>90.58</b>，全系 99 人中排名第 <b>3</b>（前 3%）</p>
+        </div>
+        <div class="courses">
+          <div>
+            <h4>資訊與 AI</h4>
+            <dl class="scores">
+              <div><dt>演算法</dt><dd>100</dd></div>
+              <div><dt>深度學習</dt><dd>92</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h4>數學基礎</h4>
+            <dl class="scores">
+              <div><dt>微積分</dt><dd>100</dd></div>
+              <div><dt>工程數學</dt><dd>99</dd></div>
+              <div><dt>離散數學</dt><dd>99</dd></div>
+              <div><dt>機率與統計</dt><dd>93</dd></div>
+              <div><dt>線性代數</dt><dd>88</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--contact">
+      <header class="section-head reveal">
+        <span class="section-index">06</span>
+        <h2>聯絡</h2>
+        <p class="section-sub">Measurement</p>
+      </header>
+      <div class="contact reveal">
+        <p>正在尋找 AI 系統開發、部署與評估相關的機會。歡迎來信聊聊。</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="mailto:yuanchung0439@gmail.com">yuanchung0439@gmail.com</a>
+          <a class="btn" href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">github.com/yuanchung-0439</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 鍾鎮遠</p>
+  </footer>
+</body>
+</html>
