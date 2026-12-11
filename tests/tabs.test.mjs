@@ -59,3 +59,23 @@ test('重點總覽在首頁之後、代表專案之前，方塊都連到分頁�
   assert.equal(targets.length, 4);
   for (const id of targets) assert.match(html, new RegExp(`id="${id}"[^>]*role="tabpanel"`));
 });
+
+test('分頁面板之間的間距只在沒有 JS 時生效，切換分頁時面板位置不變', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/@media print\s*\{[\s\S]*$/, '');
+  const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)];
+  const between = rules.filter(([, sel, body]) =>
+    /\.(project|awards-panel)\s*\+\s*\.(project|awards-panel)/.test(sel) && /margin/.test(body));
+  assert.ok(between.length > 0, '找不到面板間距規則');
+  for (const [, sel] of between) {
+    for (const s of sel.split(',')) assert.match(s.trim(), /^\.no-js\b/, `「${s.trim()}」切換分頁時會讓面板位移`);
+  }
+});
+
+test('競賽與證照的面板疊在同一格，切換時高度不變', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.js \.awards\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /\.js \.awards > \.awards-panel\s*\{[^}]*grid-area:\s*2 \/ 1/);
+  assert.match(css, /\.js \.awards > \.awards-panel\[hidden\]\s*\{[^}]*visibility:\s*hidden/);
+});

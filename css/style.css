@@ -529,7 +529,8 @@ h4 {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.project + .project {
+/* 沒有 JS 時兩個專案上下排列才需要間距；有分頁時一次只顯示一個 */
+.no-js .project + .project {
   margin-top: 28px;
 }
 
@@ -786,8 +787,27 @@ h4 {
   background: rgba(11, 18, 34, 0.86);
 }
 
-.awards-panel + .awards-panel {
+.no-js .awards-panel + .awards-panel {
   margin-top: 16px;
+}
+
+/* 有分頁時兩個面板疊在同一格：容器取較高者的高度，切換時下方內容不會跳動 */
+.js .awards {
+  display: grid;
+}
+
+.js .awards > .tab-list {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.js .awards > .awards-panel {
+  grid-area: 2 / 1;
+}
+
+.js .awards > .awards-panel[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .panel-title {
@@ -1299,6 +1319,10 @@ h4 {
     display: flex;
   }
 
+  .js .awards > .tab-list {
+    justify-self: stretch;
+  }
+
   [role="tab"] {
     flex: 1;
     justify-content: center;
@@ -1404,6 +1428,16 @@ h4 {
 
   [role="tabpanel"][hidden] {
     display: block !important;
+    visibility: visible !important;
+  }
+
+  .js .awards {
+    display: block;
+  }
+
+  .project + .project,
+  .awards-panel + .awards-panel {
+    margin-top: 16px;
   }
 
   .award-list > [hidden] {
