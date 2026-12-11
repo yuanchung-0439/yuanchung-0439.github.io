@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('區塊依「首頁 → 代表專案 → 經歷 → 技能 → 學歷 → 聯絡」排列', () => {
-  const order = ['hero', 'projects', 'experience', 'skills', 'education', 'contact'];
+test('區塊依「首頁 → 代表專案 → 經歷 → 競賽與證照 → 技能 → 學歷 → 聯絡」排列', () => {
+  const order = ['hero', 'projects', 'experience', 'awards', 'skills', 'education', 'contact'];
   const positions = order.map((id) => html.indexOf(`id="${id}"`));
   positions.forEach((pos, i) => assert.ok(pos >= 0, `缺少 #${order[i]}`));
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
@@ -14,7 +14,7 @@ test('區塊依「首頁 → 代表專案 → 經歷 → 技能 → 學歷 → �
 test('導覽列順序與區塊一致', () => {
   const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
   const hrefs = [...nav.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ['hero', 'projects', 'experience', 'skills', 'education', 'contact']);
+  assert.deepEqual(hrefs, ['hero', 'projects', 'experience', 'awards', 'skills', 'education', 'contact']);
 });
 
 test('所有頁內連結都指向存在的區塊', () => {
@@ -90,4 +90,32 @@ test('藍隊防禦專案保留使用技術', () => {
   for (const tech of ['React', 'FastAPI', 'PostgreSQL', 'Presidio', 'mmBERT', 'Ollama', 'Docker']) {
     assert.ok(blue.includes(`<li>${tech}</li>`), `藍隊防禦專案缺少技術「${tech}」`);
   }
+});
+
+test('競賽：每筆都有名稱、日期與名次', () => {
+  const awards = section('awards');
+  const items = [...awards.matchAll(/<li class="competition"[\s\S]*?<\/li>\n/g)].map((m) => m[0]);
+  assert.ok(items.length > 0, '沒有競賽資料');
+  for (const item of items) {
+    assert.match(item, /class="competition-name"/);
+    assert.match(item, /<time datetime="\d{4}-\d{2}">\d{4}\.\d{2}<\/time>/);
+    assert.match(item, /class="competition-award"/);
+  }
+});
+
+test('證照：每筆都有名稱、發證單位與日期', () => {
+  const awards = section('awards');
+  const items = [...awards.matchAll(/<li class="cert"[\s\S]*?<\/li>\n/g)].map((m) => m[0]);
+  assert.ok(items.length > 0, '沒有證照資料');
+  for (const item of items) {
+    assert.match(item, /class="cert-name"/);
+    assert.match(item, /class="cert-issuer"/);
+    assert.match(item, /<time datetime="\d{4}-\d{2}">\d{4}\.\d{2}<\/time>/);
+  }
+});
+
+// 範例資料只用來預覽版面；還有範例時這項會標示為 TODO，不會讓測試失敗
+const samples = (html.match(/data-sample/g) ?? []).length;
+test('公開前移除所有範例資料', { todo: samples ? `尚有 ${samples} 筆範例資料` : false }, () => {
+  assert.equal(samples, 0);
 });
