@@ -18,7 +18,7 @@
 <body>
   <canvas id="quantum-field" aria-hidden="true"></canvas>
 
-  <a class="skip-link" href="#about">跳到主要內容</a>
+  <a class="skip-link" href="#projects">跳到主要內容</a>
 
   <header class="site-header">
     <a class="brand" href="#hero" aria-label="回到頁首">
@@ -26,9 +26,8 @@
       <span class="brand-text">ZY</span>
     </a>
     <nav class="site-nav" aria-label="主要導覽">
-      <a href="#about">關於</a>
-      <a href="#experience">經歷</a>
       <a href="#projects">專案</a>
+      <a href="#experience">經歷</a>
       <a href="#skills">技能</a>
       <a href="#education">學歷</a>
       <a href="#contact">聯絡</a>
@@ -42,112 +41,22 @@
       <p class="hero-name-en">CHUNG ZHEN YUAN</p>
       <p class="hero-role">資訊工程學系 ｜ LLM 地端部署 × 系統整合 × MLOps</p>
       <p class="hero-lead">把大型語言模型從實驗帶到能在企業內網穩定運作的系統：部署、防護、評估，一路做到可維運。</p>
+      <ul class="focus" aria-label="關注領域">
+        <li>LLM 地端部署與系統整合</li>
+        <li>LLM 安全：個資防護與提示注入偵測</li>
+        <li>MLOps：實驗追蹤與模型版本治理</li>
+      </ul>
       <div class="hero-actions">
         <a class="btn btn--primary" href="mailto:yuanchung0439@gmail.com">Email</a>
         <a class="btn" href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost" href="#projects">看代表專案</a>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="往下捲動"><span></span></a>
-    </section>
-
-    <section id="about" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">01</span>
-        <h2>關於我</h2>
-        <p class="section-sub">Ground State</p>
-      </header>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>我具備大型語言模型地端部署、系統整合與 MLOps 平台開發的實作經驗。曾擔任 LLM 藍隊防禦專題組長，負責系統架構、人工審查流程與 Docker 離線部署；也在產學合作計畫中，以 MLflow 建置模型版本追溯與評估比較功能。</p>
-          <p>我感興趣的是模型以外的那一段：怎麼讓 LLM 在不連外網的環境裡安全地運作，怎麼讓每一次訓練都留下可追溯的紀錄，怎麼把散落的文件變成模型讀得懂的資料。這個網站整理了我目前做過的事。</p>
-        </div>
-        <ul class="focus reveal" aria-label="目前關注的領域">
-          <li><span>01</span>LLM 地端部署與系統整合</li>
-          <li><span>02</span>LLM 安全：個資防護與提示注入偵測</li>
-          <li><span>03</span>MLOps：實驗追蹤與模型版本治理</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">02</span>
-        <h2>經歷</h2>
-        <p class="section-sub">Reaction Pathway</p>
-      </header>
-      <ol class="timeline">
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₁⟩</span>
-          <div class="timeline-body">
-            <h3>LLM 藍隊防禦專題</h3>
-            <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-            <p>建置可在企業內網離線部署的 LLM 安全防護平台，在使用者輸入與模型輸出兩端掃描個資外洩與提示注入攻擊。</p>
-            <ul class="bullets">
-              <li>規劃前端、後端、資料庫與偵測服務的系統架構，把個資偵測、提示注入偵測與本地模型服務（Ollama）整合成完整的防護流程。</li>
-              <li>設計高風險內容的人工審查流程，由管理員決定放行、修改或拒答。</li>
-              <li>負責系統測試，並以 Docker 完成容器化與一鍵離線部署。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₂⟩</span>
-          <div class="timeline-body">
-            <h3>產學合作計畫－次世代 DocAI 系統開發</h3>
-            <p class="timeline-meta">模型運維組成員｜2026.04 – 2026.11</p>
-            <ul class="bullets">
-              <li>開發 MLOps 模型整合治理平台，以 MLflow 記錄實驗參數與評估指標，並整合模型評估與微調訓練功能。</li>
-              <li>記錄基礎模型、訓練參數與衍生版本之間的關係，讓模型版本可追溯、評估結果能在相同條件下比較。</li>
-              <li>導入自動超參數優化與排程；計畫初期整理平台 API 文件，並以 LangFlow 建立 LLM 工作流程。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>MLflow</li><li>LangFlow</li><li>微調訓練</li><li>超參數優化</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₃⟩</span>
-          <div class="timeline-body">
-            <h3>AI／LLM 技術工作坊</h3>
-            <p class="timeline-meta">研習學員｜2026.02（7 天密集課程）</p>
-            <ul class="bullets">
-              <li>實作 LLM 推論、vLLM、LangChain 與 LangGraph 工作流程設計。</li>
-              <li>學習 RAG 與 Human-in-the-loop 流程設計，完成摘要生成器等實作。</li>
-              <li>學習智慧文件處理（IDP）流程，以 Docling 解析文件版面，並結合 OCR 擷取掃描文件中的文字。</li>
-            </ul>
-            <ul class="tags" aria-label="使用技術">
-              <li>vLLM</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>IDP</li><li>Docling</li><li>OCR</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₄⟩</span>
-          <div class="timeline-body">
-            <h3>深度學習課程－CNN 影像分類</h3>
-            <p class="timeline-meta">課堂實作</p>
-            <ul class="bullets">
-              <li>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₅⟩</span>
-          <div class="timeline-body">
-            <h3>國樂社</h3>
-            <p class="timeline-meta">團長兼學生指揮</p>
-            <ul class="bullets">
-              <li>負責樂曲詮釋、練習安排與公演籌劃，並協調各聲部之間不同的詮釋意見。</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
+      <a class="scroll-hint" href="#projects" aria-label="往下捲動"><span></span></a>
     </section>
 
     <section id="projects" class="section">
       <header class="section-head reveal">
-        <span class="section-index">03</span>
+        <span class="section-index">01</span>
         <h2>代表專案</h2>
         <p class="section-sub">Entangled Systems</p>
       </header>
@@ -259,9 +168,86 @@
       </article>
     </section>
 
+    <section id="experience" class="section">
+      <header class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2>經歷</h2>
+        <p class="section-sub">Reaction Pathway</p>
+      </header>
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₁⟩</span>
+          <div class="timeline-body">
+            <h3>LLM 藍隊防禦專題</h3>
+            <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
+            <p>建置可在企業內網離線部署的 LLM 安全防護平台，在使用者輸入與模型輸出兩端掃描個資外洩與提示注入攻擊。</p>
+            <ul class="bullets">
+              <li>規劃前端、後端、資料庫與偵測服務的系統架構，把個資偵測、提示注入偵測與本地模型服務（Ollama）整合成完整的防護流程。</li>
+              <li>設計高風險內容的人工審查流程，由管理員決定放行、修改或拒答。</li>
+              <li>負責系統測試，並以 Docker 完成容器化與一鍵離線部署。</li>
+            </ul>
+            <ul class="tags" aria-label="使用技術">
+              <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₂⟩</span>
+          <div class="timeline-body">
+            <h3>產學合作計畫－次世代 DocAI 系統開發</h3>
+            <p class="timeline-meta">模型運維組成員｜2026.04 – 2026.11</p>
+            <ul class="bullets">
+              <li>開發 MLOps 模型整合治理平台，以 MLflow 記錄實驗參數與評估指標，並整合模型評估與微調訓練功能。</li>
+              <li>記錄基礎模型、訓練參數與衍生版本之間的關係，讓模型版本可追溯、評估結果能在相同條件下比較。</li>
+              <li>導入自動超參數優化與排程；計畫初期整理平台 API 文件，並以 LangFlow 建立 LLM 工作流程。</li>
+            </ul>
+            <ul class="tags" aria-label="使用技術">
+              <li>MLflow</li><li>LangFlow</li><li>微調訓練</li><li>超參數優化</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₃⟩</span>
+          <div class="timeline-body">
+            <h3>AI／LLM 技術工作坊</h3>
+            <p class="timeline-meta">研習學員｜2026.02（7 天密集課程）</p>
+            <ul class="bullets">
+              <li>實作 LLM 推論、vLLM、LangChain 與 LangGraph 工作流程設計。</li>
+              <li>學習 RAG 與 Human-in-the-loop 流程設計，完成摘要生成器等實作。</li>
+              <li>學習智慧文件處理（IDP）流程，以 Docling 解析文件版面，並結合 OCR 擷取掃描文件中的文字。</li>
+            </ul>
+            <ul class="tags" aria-label="使用技術">
+              <li>vLLM</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>IDP</li><li>Docling</li><li>OCR</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₄⟩</span>
+          <div class="timeline-body">
+            <h3>深度學習課程－CNN 影像分類</h3>
+            <p class="timeline-meta">課堂實作</p>
+            <ul class="bullets">
+              <li>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-state">|ψ₅⟩</span>
+          <div class="timeline-body">
+            <h3>國樂社</h3>
+            <p class="timeline-meta">團長兼學生指揮</p>
+            <ul class="bullets">
+              <li>負責樂曲詮釋、練習安排與公演籌劃，並協調各聲部之間不同的詮釋意見。</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+
     <section id="skills" class="section">
       <header class="section-head reveal">
-        <span class="section-index">04</span>
+        <span class="section-index">03</span>
         <h2>技能</h2>
         <p class="section-sub">Toolkit</p>
       </header>
@@ -295,7 +281,7 @@
 
     <section id="education" class="section">
       <header class="section-head reveal">
-        <span class="section-index">05</span>
+        <span class="section-index">04</span>
         <h2>學歷</h2>
         <p class="section-sub">Foundations</p>
       </header>

@@ -4,9 +4,22 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('包含所有區塊', () => {
-  for (const id of ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'contact']) {
-    assert.match(html, new RegExp(`id="${id}"`), `缺少 #${id}`);
+test('區塊依「首頁 → 代表專案 → 經歷 → 技能 → 學歷 → 聯絡」排列', () => {
+  const order = ['hero', 'projects', 'experience', 'skills', 'education', 'contact'];
+  const positions = order.map((id) => html.indexOf(`id="${id}"`));
+  positions.forEach((pos, i) => assert.ok(pos >= 0, `缺少 #${order[i]}`));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+});
+
+test('導覽列順序與區塊一致', () => {
+  const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
+  const hrefs = [...nav.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs, ['projects', 'experience', 'skills', 'education', 'contact']);
+});
+
+test('所有頁內連結都指向存在的區塊', () => {
+  for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) {
+    assert.ok(html.includes(`id="${id}"`), `#${id} 不存在`);
   }
 });
 

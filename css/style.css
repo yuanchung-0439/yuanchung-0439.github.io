@@ -235,9 +235,26 @@ ul, ol, dl {
 
 .hero-lead {
   max-width: 36em;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
   color: var(--muted);
   font-size: clamp(1rem, 2.2vw, 1.12rem);
+}
+
+.focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 36px;
+  list-style: none;
+}
+
+.focus li {
+  padding: 4px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.06);
+  color: var(--ink);
+  font-size: 0.9rem;
 }
 
 .hero-actions {
@@ -350,43 +367,6 @@ h4 {
   color: var(--cyan);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
-}
-
-/* 關於我 */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.about-text p {
-  font-size: 1.05rem;
-}
-
-.focus {
-  display: grid;
-  gap: 10px;
-  list-style: none;
-}
-
-.focus li {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  padding: 14px 18px;
-  border: 1px solid var(--panel-border);
-  border-left: 3px solid var(--cyan);
-  border-radius: 10px;
-  background: var(--panel);
-  color: var(--ink-strong);
-}
-
-.focus span {
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
 }
 
 /* 經歷時間軸 */
@@ -920,13 +900,11 @@ h4 {
 /* 響應式 */
 
 @media (max-width: 900px) {
-  .about-grid,
   .edu,
   .project-cols {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .about-grid,
   .edu {
     gap: 28px;
   }
@@ -1137,7 +1115,6 @@ h4 {
   .project,
   .edu,
   .result,
-  .focus li,
   .feature,
   .skill-list li,
   .pipeline-step {
