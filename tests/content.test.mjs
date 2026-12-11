@@ -14,7 +14,7 @@ test('區塊依「首頁 → 代表專案 → 經歷 → 技能 → 學歷 → �
 test('導覽列順序與區塊一致', () => {
   const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
   const hrefs = [...nav.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ['projects', 'experience', 'skills', 'education', 'contact']);
+  assert.deepEqual(hrefs, ['hero', 'projects', 'experience', 'skills', 'education', 'contact']);
 });
 
 test('所有頁內連結都指向存在的區塊', () => {
