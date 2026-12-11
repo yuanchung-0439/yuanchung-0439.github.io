@@ -665,116 +665,83 @@ h4 {
 
 /* 競賽與證照 */
 
-.awards-block + .awards-block {
-  margin-top: 48px;
-}
-
-.awards-block h3 {
-  margin-bottom: 16px;
+.sample-note {
+  margin: -24px 0 20px;
   color: var(--muted);
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  font-size: 0.85rem;
 }
 
-.competitions {
+.awards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 48px;
+  padding: 28px 32px;
+  border: 1px solid var(--panel-border);
+  border-radius: calc(var(--radius) + 4px);
+  background: rgba(11, 18, 34, 0.86);
+}
+
+.awards-col h3 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--ink-strong);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.award-list {
   list-style: none;
+}
+
+.competition,
+.cert {
+  display: grid;
+  align-items: baseline;
+  gap: 0 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
 .competition {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 20px 22px;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-
-.competition-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.competition-award {
-  padding: 2px 12px;
-  border-radius: 999px;
-  background: linear-gradient(120deg, var(--cyan), var(--violet));
-  color: var(--bg);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.competition time,
-.cert time {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
-.competition-name {
-  margin: 6px 0 0;
-  color: var(--ink-strong);
-  font-size: 1.05rem;
-  letter-spacing: 0;
-}
-
-.competition-meta {
-  margin: 0;
-  color: var(--cyan);
-  font-size: 0.88rem;
-}
-
-.competition p:last-child {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.certs {
-  border-top: 1px solid var(--panel-border);
-  list-style: none;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
 }
 
 .cert {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: baseline;
-  gap: 8px 24px;
-  padding: 16px 4px;
-  border-bottom: 1px solid var(--panel-border);
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.cert-name {
+.award-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.competition-award {
+  color: var(--cyan);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.award-body h4 {
+  margin: 0;
   color: var(--ink-strong);
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
-.cert-issuer {
+.award-sub {
+  margin: 2px 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
-/* 範例資料標記：正式資料不會出現 */
-
-.sample-badge {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 0 8px;
-  border: 1px dashed var(--amber);
-  border-radius: 6px;
-  color: var(--amber);
-  font-size: 0.72rem;
-  font-weight: 600;
-  vertical-align: middle;
-}
-
-[data-sample] {
-  outline: 1px dashed rgba(251, 191, 36, 0.35);
-  outline-offset: 3px;
+.award-list time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 /* 技能 */
@@ -1063,7 +1030,8 @@ h4 {
 @media (max-width: 900px) {
   .edu,
   .project-cols,
-  .learning-list {
+  .learning-list,
+  .awards {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1178,11 +1146,35 @@ h4 {
     gap: 12px;
   }
 
-  .cert {
+  .awards {
+    padding: 4px 18px 20px;
+  }
+
+  .awards-col h3 {
+    margin-top: 20px;
+  }
+
+  .awards-col + .awards-col h3 {
+    margin-top: 36px;
+  }
+
+  .competition {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .cert-name {
+  .competition-award {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 2px;
+    font-size: 0.9rem;
+  }
+
+  .competition time {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .competition .award-body {
     grid-column: 1 / -1;
   }
 
@@ -1296,7 +1288,7 @@ h4 {
   .result,
   .feature,
   .learning-list > div,
-  .competition,
+  .awards,
   .skill-list li,
   .pipeline-step {
     background: none;

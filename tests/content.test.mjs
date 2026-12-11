@@ -109,7 +109,7 @@ test('證照：每筆都有名稱、發證單位與日期', () => {
   assert.ok(items.length > 0, '沒有證照資料');
   for (const item of items) {
     assert.match(item, /class="cert-name"/);
-    assert.match(item, /class="cert-issuer"/);
+    assert.match(item, /class="[^"]*\bcert-issuer\b/);
     assert.match(item, /<time datetime="\d{4}-\d{2}">\d{4}\.\d{2}<\/time>/);
   }
 });
