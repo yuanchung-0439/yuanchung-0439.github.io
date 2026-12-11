@@ -34,3 +34,15 @@ test('包含關鍵成果數字', () => {
 test('頁面語言為繁體中文', () => {
   assert.ok(html.includes('lang="zh-Hant-TW"'));
 });
+
+test('進場動畫的隱藏狀態只在 JS 啟用時生效', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)];
+  const hiding = rules.filter(([, sel, body]) => sel.includes('.reveal') && /opacity:\s*0(?![.\d])/.test(body));
+  assert.ok(hiding.length > 0, '找不到 .reveal 的隱藏規則');
+  for (const [, sel] of hiding) {
+    for (const s of sel.split(',')) {
+      assert.match(s.trim(), /^\.js\b/, `「${s.trim()}」沒有限定在 .js 底下`);
+    }
+  }
+});
