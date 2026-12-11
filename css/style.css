@@ -652,85 +652,78 @@ h4 {
   gap: 32px;
 }
 
-/* 技能週期表 */
+/* 技能 */
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-bottom: 24px;
-  list-style: none;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.legend li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--group);
-}
-
-[data-group="lang"] { --group: var(--amber); }
-[data-group="dl"] { --group: var(--rose); }
 [data-group="llm"] { --group: var(--violet); }
-[data-group="mlops"] { --group: var(--cyan); }
 [data-group="sec"] { --group: var(--lime); }
+[data-group="mlops"] { --group: var(--cyan); }
+[data-group="doc"] { --group: var(--amber); }
+[data-group="dl"] { --group: var(--rose); }
 [data-group="ops"] { --group: var(--sky); }
 
-.periodic {
+.skill-groups {
+  border-top: 1px solid var(--panel-border);
+}
+
+.skill-group {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.2fr);
+  gap: 24px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.skill-group dt {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.skill-group dt::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--group);
+  box-shadow: 0 0 10px var(--group);
+}
+
+.skill-group dt small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.skill-group dd {
+  margin: 0;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   list-style: none;
 }
 
-.element {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 1;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--group) 45%, transparent);
-  border-radius: 10px;
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--group) 16%, transparent), transparent 70%),
-    rgba(7, 11, 20, 0.6);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.element:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 26px -12px var(--group);
-}
-
-.element .num {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
-.element .sym {
-  color: var(--group);
-  font-family: var(--font-mono);
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.element .name {
+.skill-list li {
+  padding: 4px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(7, 11, 20, 0.5);
   color: var(--ink);
-  font-size: 0.8rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.skill-list li:hover {
+  border-color: var(--group);
+  color: var(--ink-strong);
 }
 
 /* MLOps 流程與重點 */
@@ -984,6 +977,11 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
   .features {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -998,18 +996,6 @@ h4 {
     align-self: center;
   }
 
-  .periodic {
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-    gap: 8px;
-  }
-
-  .element .sym {
-    font-size: 1.5rem;
-  }
-
-  .element .name {
-    font-size: 0.72rem;
-  }
 }
 
 @keyframes flow-vertical {
@@ -1096,8 +1082,8 @@ h4 {
   .edu,
   .result,
   .metric,
-  .element,
   .feature,
+  .skill-list li,
   .pipeline-step {
     background: none;
     backdrop-filter: none;
