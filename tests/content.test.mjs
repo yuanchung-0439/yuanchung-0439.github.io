@@ -36,7 +36,7 @@ test('頁面語言為繁體中文', () => {
 });
 
 test('進場動畫的隱藏狀態只在 JS 啟用時生效', () => {
-  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)];
   const hiding = rules.filter(([, sel, body]) => sel.includes('.reveal') && /opacity:\s*0(?![.\d])/.test(body));
   assert.ok(hiding.length > 0, '找不到 .reveal 的隱藏規則');
