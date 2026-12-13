@@ -538,6 +538,20 @@ h4 {
   margin-bottom: 18px;
 }
 
+.project-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--cyan);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--ink-strong);
+}
+
 .project-meta {
   margin: 6px 0 0;
   color: var(--muted);
