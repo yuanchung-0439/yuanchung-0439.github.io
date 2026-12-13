@@ -11,7 +11,7 @@
   <meta property="og:description" content="大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=ff2d2339">
+  <link rel="stylesheet" href="css/style.css?v=45c5c2b4">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script type="module" src="js/main.js?v=4f6fbd3d"></script>
 </head>
@@ -29,7 +29,6 @@
       <a href="#hero">首頁</a>
       <a href="#projects">專案</a>
       <a href="#experience">經歷</a>
-      <a href="#awards">競賽證照</a>
       <a href="#skills">技能</a>
       <a href="#education">學歷</a>
       <a href="#contact">聯絡</a>
@@ -58,8 +57,8 @@
 
     <section id="overview" class="overview" aria-label="重點總覽">
       <a class="tile" href="#project-blue">
-        <span class="tile-value">85 → 2</span>
-        <span class="tile-label">正常中文誤判句數（共 218 句）</span>
+        <span class="tile-value">31 → 2</span>
+        <span class="tile-label">正常中文句誤判數（共 78 句）</span>
         <span class="tile-source">LLM 藍隊防禦專題</span>
       </a>
       <a class="tile" href="#project-mlops">
@@ -67,15 +66,10 @@
         <span class="tile-label">模型版本可追溯的訓練平台，附操作影片</span>
         <span class="tile-source">產學合作 DocAI</span>
       </a>
-      <a class="tile" href="#awards-competitions">
-        <span class="tile-value"><span data-count-of="competition">3</span> 項</span>
-        <span class="tile-label">競賽成績</span>
-        <span class="tile-source">查看名次與日期</span>
-      </a>
-      <a class="tile" href="#awards-certs">
-        <span class="tile-value"><span data-count-of="cert">3</span> 張</span>
-        <span class="tile-label">專業證照</span>
-        <span class="tile-source">查看發證單位</span>
+      <a class="tile" href="#education">
+        <span class="tile-value">前 3%</span>
+        <span class="tile-label">歷年平均 90.58，全系 99 人中第 3 名</span>
+        <span class="tile-source">國立臺中科技大學 資訊工程學系</span>
       </a>
     </section>
 
@@ -95,41 +89,51 @@
       <article class="project" id="project-blue" role="tabpanel" aria-labelledby="tab-project-blue">
         <div class="project-head">
           <h3>LLM 藍隊防禦：企業內網 LLM 安全防護平台</h3>
-          <p class="project-meta">大學專題｜組長｜2025.09 – 2026.11</p>
+          <p class="project-meta">大學專題｜組長（三人團隊）｜2025.09 – 2026.11</p>
+          <a class="project-link" href="https://github.com/yuanchung-0439/LLM-Blue-Team-Defense" target="_blank" rel="noopener">GitHub 原始碼</a>
         </div>
-        <p>越來越多系統開始整合大型語言模型，但使用者與模型互動時，可能把個資、機密文件送進模型，或從回覆中外洩。這個平台從資料外洩防護（DLP）的概念出發，在<strong>輸入與輸出兩端</strong>同時掃描：兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都會進入同一套處置流程。</p>
+        <p>企業導入 LLM 客服或知識庫問答時，難題通常不在模型不夠聰明，而在個資外洩、提示注入與無從稽核。這個專題做的是一道架在應用程式與模型之間的防護閘道，可在企業內網離線部署：應用程式只要把 API 位址換成閘道（相容 OpenAI 格式），每次對話就會在<strong>送進模型前、模型回答後</strong>各檢查一次。兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都進入同一套處置與稽核流程。</p>
 
         <div class="entangle" aria-hidden="true">
           <div class="entangle-node">
             <span class="entangle-orb entangle-orb--in"></span>
-            <span class="entangle-label">輸入端<br><small>個資／注入／敏感詞</small></span>
+            <span class="entangle-label">輸入端<br><small>注入／越獄／個資</small></span>
           </div>
           <div class="entangle-link">
-            <span>人工審查・遮罩・阻擋</span>
+            <span>遮罩・阻擋・人工審查</span>
           </div>
           <div class="entangle-node">
             <span class="entangle-orb entangle-orb--out"></span>
-            <span class="entangle-label">輸出端<br><small>個資外洩掃描</small></span>
+            <span class="entangle-label">輸出端<br><small>系統提示洩漏／有害內容／個資</small></span>
           </div>
         </div>
 
+        <figure class="video">
+          <a class="video-link" href="https://www.youtube.com/watch?v=agbhhVtvGlQ" target="_blank" rel="noopener" data-youtube-id="agbhhVtvGlQ" data-title="LLM 藍隊防禦平台操作展示">
+            <img src="https://i.ytimg.com/vi/agbhhVtvGlQ/maxresdefault.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+            <span class="visually-hidden">播放影片</span>
+          </a>
+          <figcaption>平台操作展示（3 分 36 秒）</figcaption>
+        </figure>
+
         <ul class="results" aria-label="專案成果">
           <li class="result">
-            <span class="result-value">85 → 2</span>
-            <span class="result-unit">2／218</span>
-            <span class="result-label">同一批正常中文句子的誤判數（改用多語模型 mmBERT）</span>
+            <span class="result-value">31 → 2</span>
+            <span class="result-unit">2／78</span>
+            <span class="result-label">正常中文句誤判數：現成 DeBERTa 改為自訓練 mmBERT 分類器</span>
           </li>
           <li class="result">
-            <span class="result-value">51／53</span>
-            <span class="result-label">提示注入攻擊樣本攔截</span>
+            <span class="result-value">131／135</span>
+            <span class="result-label">中文注入攻擊攔截（97.0%）</span>
           </li>
           <li class="result">
-            <span class="result-value">47／47</span>
-            <span class="result-label">中文人名全部正確辨識</span>
+            <span class="result-value">2.4% → 0%</span>
+            <span class="result-label">攻擊成功率：開啟防禦前後，568 筆評測對照</span>
           </li>
           <li class="result">
-            <span class="result-value">16</span>
-            <span class="result-label">種臺灣在地化個資規則（Presidio）</span>
+            <span class="result-value">100%</span>
+            <span class="result-label">身分證、手機、Email、統編、地址的辨識召回率與精確率</span>
           </li>
         </ul>
 
@@ -148,7 +152,7 @@
           </div>
         </div>
         <ul class="tags" aria-label="使用技術">
-          <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
+          <li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Presidio</li><li>mmBERT</li><li>Llama Guard 3</li><li>Ollama</li><li>Docker</li>
         </ul>
       </article>
 
@@ -215,7 +219,7 @@
           <div class="timeline-body">
             <h3>LLM 藍隊防禦專題</h3>
             <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 安全防護平台，正常中文誤判由 85 句降至 2 句，提示注入攔截 51／53。</p>
+            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 防護閘道，自訓練中文注入分類器攔截 97% 攻擊，正常句誤判由 31 句降至 2 句。</p>
           </div>
         </li>
         <li class="timeline-item reveal">
@@ -251,86 +255,9 @@
       </div>
     </section>
 
-
-    <section id="awards" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">03</span>
-        <h2>競賽與證照</h2>
-        <p class="section-sub">Excited States</p>
-      </header>
-
-      <p class="sample-note reveal" data-sample>目前為版面預覽用的範例資料</p>
-
-      <div class="tabs awards reveal" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="競賽與證照">
-          <button type="button" role="tab" id="tab-awards-competitions" aria-controls="awards-competitions" aria-selected="true">競賽 <span class="tab-count" data-count-of="competition">3</span></button>
-          <button type="button" role="tab" id="tab-awards-certs" aria-controls="awards-certs" aria-selected="false" tabindex="-1">證照 <span class="tab-count" data-count-of="cert">3</span></button>
-        </div>
-
-        <div class="awards-panel" id="awards-competitions" role="tabpanel" aria-labelledby="tab-awards-competitions">
-          <h3 class="panel-title">競賽</h3>
-          <!-- 新增競賽：複製下方任一筆再修改；正式資料拿掉範例標記屬性。超過 4 筆會自動收合，總覽與分頁上的數量記得一起改 -->
-          <ol class="award-list" data-collapse="4">
-            <li class="competition" data-sample>
-              <span class="competition-award">佳作</span>
-              <div class="award-body">
-                <h4 class="competition-name">範例競賽：大專校院 AI 應用創新競賽</h4>
-                <p class="award-sub">三人團隊，負責模型部署與系統整合</p>
-              </div>
-              <time datetime="2026-05">2026.05</time>
-            </li>
-            <li class="competition" data-sample>
-              <span class="competition-award">第三名</span>
-              <div class="award-body">
-                <h4 class="competition-name">範例競賽：資安實務攻防競賽</h4>
-                <p class="award-sub">兩人團隊，負責網頁與 LLM 應用題型</p>
-              </div>
-              <time datetime="2025-11">2025.11</time>
-            </li>
-            <li class="competition" data-sample>
-              <span class="competition-award">入圍決賽</span>
-              <div class="award-body">
-                <h4 class="competition-name">範例競賽：48 小時黑客松</h4>
-                <p class="award-sub">四人團隊，負責後端 API</p>
-              </div>
-              <time datetime="2025-07">2025.07</time>
-            </li>
-          </ol>
-        </div>
-
-        <div class="awards-panel" id="awards-certs" role="tabpanel" aria-labelledby="tab-awards-certs">
-          <h3 class="panel-title">證照</h3>
-          <!-- 新增證照：複製下方任一筆再修改；正式資料拿掉範例標記屬性。超過 4 筆會自動收合，總覽與分頁上的數量記得一起改 -->
-          <ul class="award-list" data-collapse="4">
-            <li class="cert" data-sample>
-              <div class="award-body">
-                <h4 class="cert-name">範例證照：雲端架構助理認證</h4>
-                <p class="award-sub cert-issuer">範例發證單位</p>
-              </div>
-              <time datetime="2026-03">2026.03</time>
-            </li>
-            <li class="cert" data-sample>
-              <div class="award-body">
-                <h4 class="cert-name">範例證照：Python 程式設計專業級</h4>
-                <p class="award-sub cert-issuer">範例發證單位</p>
-              </div>
-              <time datetime="2025-12">2025.12</time>
-            </li>
-            <li class="cert" data-sample>
-              <div class="award-body">
-                <h4 class="cert-name">範例證照：英語能力檢定中高級</h4>
-                <p class="award-sub cert-issuer">範例發證單位</p>
-              </div>
-              <time datetime="2025-06">2025.06</time>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section id="skills" class="section">
       <header class="section-head reveal">
-        <span class="section-index">04</span>
+        <span class="section-index">03</span>
         <h2>技能</h2>
         <p class="section-sub">Toolkit</p>
       </header>
@@ -364,7 +291,7 @@
 
     <section id="education" class="section">
       <header class="section-head reveal">
-        <span class="section-index">05</span>
+        <span class="section-index">04</span>
         <h2>學歷</h2>
         <p class="section-sub">Foundations</p>
       </header>

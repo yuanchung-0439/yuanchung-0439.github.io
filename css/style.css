@@ -538,6 +538,20 @@ h4 {
   margin-bottom: 18px;
 }
 
+.project-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--cyan);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--ink-strong);
+}
+
 .project-meta {
   margin: 6px 0 0;
   color: var(--muted);
@@ -668,7 +682,7 @@ h4 {
 
 .overview {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px;
   max-width: var(--max);
   margin: 0 auto;
@@ -1193,6 +1207,11 @@ h4 {
   .results,
   .overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 方塊數為奇數時，最後一塊撐滿整列，避免留下半格空位 */
+  .overview > .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
