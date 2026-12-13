@@ -11,7 +11,7 @@
   <meta property="og:description" content="大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=ff2d2339">
+  <link rel="stylesheet" href="css/style.css?v=a4fae4ca">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script type="module" src="js/main.js?v=4f6fbd3d"></script>
 </head>
@@ -58,8 +58,8 @@
 
     <section id="overview" class="overview" aria-label="重點總覽">
       <a class="tile" href="#project-blue">
-        <span class="tile-value">85 → 2</span>
-        <span class="tile-label">正常中文誤判句數（共 218 句）</span>
+        <span class="tile-value">31 → 2</span>
+        <span class="tile-label">正常中文句誤判數（共 78 句）</span>
         <span class="tile-source">LLM 藍隊防禦專題</span>
       </a>
       <a class="tile" href="#project-mlops">
@@ -95,41 +95,51 @@
       <article class="project" id="project-blue" role="tabpanel" aria-labelledby="tab-project-blue">
         <div class="project-head">
           <h3>LLM 藍隊防禦：企業內網 LLM 安全防護平台</h3>
-          <p class="project-meta">大學專題｜組長｜2025.09 – 2026.11</p>
+          <p class="project-meta">大學專題｜組長（三人團隊）｜2025.09 – 2026.11</p>
+          <a class="project-link" href="https://github.com/yuanchung-0439/LLM-Blue-Team-Defense" target="_blank" rel="noopener">GitHub 原始碼</a>
         </div>
-        <p>越來越多系統開始整合大型語言模型，但使用者與模型互動時，可能把個資、機密文件送進模型，或從回覆中外洩。這個平台從資料外洩防護（DLP）的概念出發，在<strong>輸入與輸出兩端</strong>同時掃描：兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都會進入同一套處置流程。</p>
+        <p>企業導入 LLM 客服或知識庫問答時，難題通常不在模型不夠聰明，而在個資外洩、提示注入與無從稽核。這個專題做的是一道架在應用程式與模型之間的防護閘道，可在企業內網離線部署：應用程式只要把 API 位址換成閘道（相容 OpenAI 格式），每次對話就會在<strong>送進模型前、模型回答後</strong>各檢查一次。兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都進入同一套處置與稽核流程。</p>
 
         <div class="entangle" aria-hidden="true">
           <div class="entangle-node">
             <span class="entangle-orb entangle-orb--in"></span>
-            <span class="entangle-label">輸入端<br><small>個資／注入／敏感詞</small></span>
+            <span class="entangle-label">輸入端<br><small>注入／越獄／個資</small></span>
           </div>
           <div class="entangle-link">
-            <span>人工審查・遮罩・阻擋</span>
+            <span>遮罩・阻擋・人工審查</span>
           </div>
           <div class="entangle-node">
             <span class="entangle-orb entangle-orb--out"></span>
-            <span class="entangle-label">輸出端<br><small>個資外洩掃描</small></span>
+            <span class="entangle-label">輸出端<br><small>系統提示洩漏／有害內容／個資</small></span>
           </div>
         </div>
 
+        <figure class="video">
+          <a class="video-link" href="https://www.youtube.com/watch?v=agbhhVtvGlQ" target="_blank" rel="noopener" data-youtube-id="agbhhVtvGlQ" data-title="LLM 藍隊防禦平台操作展示">
+            <img src="https://i.ytimg.com/vi/agbhhVtvGlQ/maxresdefault.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+            <span class="visually-hidden">播放影片</span>
+          </a>
+          <figcaption>平台操作展示（3 分 36 秒）</figcaption>
+        </figure>
+
         <ul class="results" aria-label="專案成果">
           <li class="result">
-            <span class="result-value">85 → 2</span>
-            <span class="result-unit">2／218</span>
-            <span class="result-label">同一批正常中文句子的誤判數（改用多語模型 mmBERT）</span>
+            <span class="result-value">31 → 2</span>
+            <span class="result-unit">2／78</span>
+            <span class="result-label">正常中文句誤判數：現成 DeBERTa 改為自訓練 mmBERT 分類器</span>
           </li>
           <li class="result">
-            <span class="result-value">51／53</span>
-            <span class="result-label">提示注入攻擊樣本攔截</span>
+            <span class="result-value">131／135</span>
+            <span class="result-label">中文注入攻擊攔截（97.0%）</span>
           </li>
           <li class="result">
-            <span class="result-value">47／47</span>
-            <span class="result-label">中文人名全部正確辨識</span>
+            <span class="result-value">2.4% → 0%</span>
+            <span class="result-label">攻擊成功率：開啟防禦前後，568 筆評測對照</span>
           </li>
           <li class="result">
-            <span class="result-value">16</span>
-            <span class="result-label">種臺灣在地化個資規則（Presidio）</span>
+            <span class="result-value">100%</span>
+            <span class="result-label">身分證、手機、Email、統編、地址的辨識召回率與精確率</span>
           </li>
         </ul>
 
@@ -148,7 +158,7 @@
           </div>
         </div>
         <ul class="tags" aria-label="使用技術">
-          <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Presidio</li><li>mmBERT</li><li>Ollama</li><li>Docker</li>
+          <li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Presidio</li><li>mmBERT</li><li>Llama Guard 3</li><li>Ollama</li><li>Docker</li>
         </ul>
       </article>
 
@@ -215,7 +225,7 @@
           <div class="timeline-body">
             <h3>LLM 藍隊防禦專題</h3>
             <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 安全防護平台，正常中文誤判由 85 句降至 2 句，提示注入攔截 51／53。</p>
+            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 防護閘道，自訓練中文注入分類器攔截 97% 攻擊，正常句誤判由 31 句降至 2 句。</p>
           </div>
         </li>
         <li class="timeline-item reveal">

@@ -39,7 +39,7 @@ test('不公開電話號碼', () => {
 });
 
 test('包含關鍵成果數字', () => {
-  for (const text of ['90.58', '前 3%', '85', '2／218', '51／53', '47／47', '16']) {
+  for (const text of ['90.58', '前 3%', '31 → 2', '2／78', '131／135', '2.4% → 0%', '100%']) {
     assert.ok(html.includes(text), `缺少「${text}」`);
   }
 });
@@ -118,4 +118,15 @@ test('證照：每筆都有名稱、發證單位與日期', () => {
 const samples = (html.match(/data-sample/g) ?? []).length;
 test('公開前移除所有範例資料', { todo: samples ? `尚有 ${samples} 筆範例資料` : false }, () => {
   assert.equal(samples, 0);
+});
+
+test('藍隊防禦專案連到公開的 GitHub 原始碼', () => {
+  const blue = html.slice(html.indexOf('id="project-blue"'), html.indexOf('id="project-mlops"'));
+  assert.match(blue, /href="https:\/\/github\.com\/yuanchung-0439\/LLM-Blue-Team-Defense"/);
+});
+
+test('舊版評測數字已全部換掉', () => {
+  for (const old of ['85 → 2', '2／218', '51／53', '47／47']) {
+    assert.ok(!html.includes(old), `仍留有舊數字「${old}」`);
+  }
 });
