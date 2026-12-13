@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { youtubeEmbedUrl } from '../js/video.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -32,3 +32,10 @@ for (const [project, id] of [['project-mlops', VIDEO_ID], ['project-blue', BLUE_
     assert.ok(part.includes(`href="https://www.youtube.com/watch?v=${id}"`));
   });
 }
+
+test('project-blue 的影片縮圖用網站內的封面圖，且檔案存在', () => {
+  const part = projectHtml('project-blue');
+  const src = part.match(/<img src="([^"]+)"/)[1];
+  assert.equal(src, 'images/llm-blue-team-cover.jpg');
+  assert.ok(existsSync(new URL(`../${src}`, import.meta.url)));
+});
