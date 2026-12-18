@@ -79,11 +79,16 @@ test('舊版評測數字已全部換掉', () => {
   }
 });
 
-test('只有公開的 repo 放原始碼連結', () => {
+test('公開的 repo 放原始碼連結，MLOps 屬於合作單位不放', () => {
   assert.match(view('projects/blue-team'), /href="https:\/\/github\.com\/yuanchung-0439\/LLM-Blue-Team-Defense"/);
-  for (const p of ['mlops', 'catalyflow']) {
-    assert.doesNotMatch(view(`projects/${p}`), /github\.com\/yuanchung-0439\/\w/, `${p} 是私人 repo，不應放連結`);
-  }
+  assert.match(view('projects/catalyflow'), /href="https:\/\/github\.com\/yuanchung-0439\/CatalyFlow"/);
+  assert.doesNotMatch(view('projects/mlops'), /github\.com\/yuanchung-0439\/\w/);
+});
+
+test('MLOps 列出實際的訓練方法，且沒有用到 LangFlow', () => {
+  const mlops = view('projects/mlops');
+  for (const m of ['全參數', 'SFT', 'DPO', 'LoRA', 'QLoRA']) assert.ok(mlops.includes(m), `MLOps 缺少「${m}」`);
+  assert.ok(!/langflow/i.test(mlops), 'MLOps 平台沒有用到 LangFlow');
 });
 
 test('關於我包含經歷、其他學習、技能與學歷', () => {

@@ -273,10 +273,10 @@
               <h3>要解決的問題</h3>
               <p>模型經過多次微調後，團隊常說不清楚目前上線的是哪一版、它從哪個版本衍生、用了哪些參數；評測結果散在各處，難以放在一起比較，上線也缺乏依據。</p>
               <h3>做法</h3>
-              <p>以 MLflow 為追蹤核心，把資料集登錄、LoRA 微調、四類評測、放行審核與排程自動化放進同一個平台。模型要上線，必須附上評測指標作為放行證據並通過審核。</p>
+              <p>以 MLflow 為追蹤核心，把資料集登錄、五種微調方法、四類評測、放行審核與排程自動化放進同一個平台。模型要上線，必須附上評測指標作為放行證據並通過審核。</p>
               <ul class="kpis">
                 <li><b>4 類</b><span>評測任務：模型、RAG、OCR、提示詞</span></li>
-                <li><b>Optuna</b><span>超參數自動搜尋，取代手動逐組重跑</span></li>
+                <li><b>5 種</b><span>微調方法：全參數、SFT、DPO、LoRA、QLoRA</span></li>
                 <li><b>MLflow</b><span>版本譜系與實驗追蹤，每個版本可回溯來源</span></li>
               </ul>
               <p class="links muted">原始碼屬於合作單位，未公開。</p>
@@ -293,7 +293,7 @@
   "w": 1000, "h": 260,
   "nodes": [
     { "id": "dataset", "x": 20, "y": 40, "w": 175, "h": 66, "label": "資料集登錄", "sub": "版本・欄位檢查", "tone": "store" },
-    { "id": "train", "x": 215, "y": 40, "w": 175, "h": 66, "label": "微調訓練", "sub": "LoRA・GPU 任務" },
+    { "id": "train", "x": 215, "y": 40, "w": 175, "h": 66, "label": "微調訓練", "sub": "全參數・DPO・(Q)LoRA" },
     { "id": "track", "x": 410, "y": 40, "w": 175, "h": 66, "label": "MLflow 追蹤", "sub": "參數・指標・產物", "tone": "store" },
     { "id": "eval", "x": 605, "y": 40, "w": 175, "h": 66, "label": "評測", "sub": "模型・RAG・OCR・提示詞" },
     { "id": "release", "x": 800, "y": 40, "w": 175, "h": 66, "label": "放行審核", "sub": "附評測證據", "tone": "human" },
@@ -322,7 +322,7 @@
             <div><h3>版本可追溯</h3><p>每次微調的基礎模型、資料集版本、訓練參數與產出版本串成譜系，任何一個模型都能回頭查到它是怎麼來的。</p></div>
             <div><h3>評測可比較</h3><p>四類評測的指標自動寫入 MLflow，不同版本在同一套評測條件下並排比較，差異一目了然。</p></div>
             <div><h3>放行有證據</h3><p>模型登錄時附上評測結果作為放行證據，經審核核准後才能上線，避免憑感覺換版本。</p></div>
-            <div><h3>訓練自動化</h3><p>Optuna 依搜尋空間自動產生多組試驗；Cron 排程定期執行評測與微調，減少人工反覆操作。</p></div>
+            <div><h3>多種訓練方法</h3><p>支援全參數、SFT、DPO、LoRA 與 QLoRA。QLoRA 在 NVIDIA GPU 以 bitsandbytes、在 Apple 晶片以 MLX 做 4-bit 訓練，裝置不支援時直接拒絕，不會默默改用一般 LoRA。Optuna 與 Cron 排程負責自動產生、定期觸發訓練。</p></div>
           </div>
         </section>
 
@@ -354,16 +354,17 @@
                 <li><b>模型版本可追溯：</b>記錄每次微調使用的基礎模型、訓練參數與產生的新版本，串成版本之間的衍生關係。</li>
                 <li><b>實驗與評估追蹤：</b>整合 MLflow 的實驗追蹤與模型評估，訓練參數與評估指標自動記錄，並能在相同條件下比較不同版本。</li>
                 <li><b>超參數優化與排程：</b>學習率、Batch Size 等超參數不再手動逐一修改重跑，由平台依設定自動排程並執行多組訓練任務。</li>
-                <li><b>API 文件與 LLM 工作流程：</b>計畫初期整理平台 API 文件，釐清各模組的介面與串接方式，並以 LangFlow 建立大型語言模型工作流程。</li>
+                <li><b>多種微調方法：</b>實作全參數、SFT、DPO、LoRA 與 QLoRA 訓練，依方法只顯示會生效的參數，訓練完成後自動登錄新版本並保留衍生關係。</li>
+                <li><b>API 文件：</b>計畫初期整理平台 API 文件，釐清各模組的介面與串接方式。</li>
               </ul>
             </div>
             <dl class="stack">
               <div><dt>前端</dt><dd>React、TypeScript</dd></div>
               <div><dt>後端</dt><dd>FastAPI、PostgreSQL</dd></div>
               <div><dt>追蹤</dt><dd>MLflow：實驗、指標、模型版本</dd></div>
-              <div><dt>訓練</dt><dd>LoRA 微調、Optuna 超參數搜尋、Cron 排程</dd></div>
+              <div><dt>訓練</dt><dd>全參數、SFT、DPO、LoRA、QLoRA；Optuna 超參數搜尋、Cron 排程</dd></div>
               <div><dt>評測</dt><dd>模型、RAG、OCR、提示詞四類評測</dd></div>
-              <div><dt>工作流程</dt><dd>LangFlow</dd></div>
+              <div><dt>框架</dt><dd>PyTorch、Transformers、PEFT、bitsandbytes、MLX</dd></div>
             </dl>
           </div>
         </section>
@@ -414,7 +415,7 @@
                 <li><b>38／40</b><span>份文件自動完成，只有 2 份送人審</span></li>
                 <li><b>92.5% → 100%</b><span>改進提示詞後的分類正確率，退步 0 筆</span></li>
               </ul>
-              <p class="links muted">原始碼目前未公開。</p>
+              <p class="links"><a href="https://github.com/yuanchung-0439/CatalyFlow" target="_blank" rel="noopener">GitHub 原始碼</a></p>
             </div>
           </div>
         </section>
