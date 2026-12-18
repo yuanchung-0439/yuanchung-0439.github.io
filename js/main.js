@@ -2,7 +2,7 @@ import { initParticles } from './particles.js?v=9707f12f';
 import { initTabs } from './tabs.js?v=269c4bd7';
 import { initVideos, stopHiddenVideos } from './video.js?v=98ac6484';
 import { initDiagrams } from './diagram.js?v=3faa0724';
-import { initRouter } from './router.js?v=1e5fda2c';
+import { initRouter } from './router.js?v=ca44e4e9';
 
 const canvas = document.getElementById('quantum-field');
 if (canvas) initParticles(canvas);
