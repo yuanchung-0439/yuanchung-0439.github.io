@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>鍾鎮遠｜LLM 系統工程</title>
-  <meta name="description" content="鍾鎮遠，國立臺中科技大學資訊工程學系。作品：LLM 藍隊防禦閘道、MLOps 模型整合治理平台、CatalyFlow 本機多 Agent 流程平台。">
+  <meta name="description" content="鍾鎮遠，國立臺中科技大學資訊工程學系。作品：LLM 藍隊防禦、MLOps 模型整合治理平台、CatalyFlow 本機多 Agent 流程平台。">
   <meta name="theme-color" content="#070b14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="鍾鎮遠｜LLM 系統工程">
@@ -50,7 +50,7 @@
             <span class="card-media"><img src="https://i.ytimg.com/vi/A80VRGLShFs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
             <span class="card-body">
               <span class="card-kind">大學專題｜2025.09 – 2026.11</span>
-              <span class="card-title">LLM 藍隊防禦閘道</span>
+              <span class="card-title">LLM 藍隊防禦</span>
               <span class="card-desc">架在應用程式與模型之間的防護層，擋下提示注入與個資外洩。</span>
               <span class="card-metric"><b>97%</b>中文注入攻擊攔截</span>
             </span>
@@ -81,8 +81,8 @@
       </ul>
     </section>
 
-    <!-- 專案一：LLM 藍隊防禦閘道 -->
-    <article class="view project" data-route="projects/blue-team" data-title="LLM 藍隊防禦閘道" aria-labelledby="blue-title">
+    <!-- 專案一：LLM 藍隊防禦 -->
+    <article class="view project" data-route="projects/blue-team" data-title="LLM 藍隊防禦" aria-labelledby="blue-title">
       <nav class="project-bar" aria-label="專案切換">
         <a class="back" href="#/">全部專案</a>
         <span class="project-switch">
@@ -92,12 +92,12 @@
       </nav>
       <header class="project-head">
         <p class="project-kind">大學專題｜組長（三人團隊）｜2025.09 – 2026.11</p>
-        <h1 id="blue-title" data-focus tabindex="-1">LLM 藍隊防禦閘道</h1>
-        <p class="project-tagline">架在應用程式與大型語言模型之間的防護閘道，送進模型前與模型回答後各檢查一次，可在企業內網離線部署。</p>
+        <h1 id="blue-title" data-focus tabindex="-1">LLM 藍隊防禦</h1>
+        <p class="project-tagline">架在應用程式與大型語言模型之間的防護層，送進模型前與模型回答後各檢查一次，可在企業內網離線部署。</p>
       </header>
 
       <div class="tabs" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="LLM 藍隊防禦閘道">
+        <div class="tab-list" role="tablist" aria-label="LLM 藍隊防禦">
           <button type="button" role="tab" id="tab-blue-overview" aria-controls="blue-overview" aria-selected="true">概覽</button>
           <button type="button" role="tab" id="tab-blue-arch" aria-controls="blue-arch" aria-selected="false">系統架構</button>
           <button type="button" role="tab" id="tab-blue-results" aria-controls="blue-results" aria-selected="false">評測成果</button>
@@ -119,7 +119,7 @@
               <h3>要解決的問題</h3>
               <p>企業導入 LLM 客服或知識庫問答時，風險多半不在模型能力，而在提示注入、個資外洩、系統提示洩漏，以及出事後查不到是誰問了什麼。現成的偵測模型以英文為主，在繁體中文上不是漏抓就是誤擋。</p>
               <h3>做法</h3>
-              <p>不改模型本身，而是做一層相容 OpenAI Chat Completions 格式的閘道：應用程式只要換掉 API 位址，就能套用 8 層 Guard、人工審查與完整稽核。中文注入偵測改用自行微調的 mmBERT 分類器，只有可疑樣本才交給 LLM 評審。</p>
+              <p>不改模型本身，而是做一層相容 OpenAI Chat Completions 格式的防護層：應用程式只要換掉 API 位址，就能套用 8 層 Guard、人工審查與完整稽核。中文注入偵測改用自行微調的 mmBERT 分類器，只有可疑樣本才交給 LLM 評審。</p>
               <ul class="kpis">
                 <li><b>97.0%</b><span>中文注入攻擊攔截（131／135）</span></li>
                 <li><b>31 → 2</b><span>正常中文句誤判（共 78 句）</span></li>
@@ -135,7 +135,7 @@
           <figure class="arch">
             <script type="application/json" class="diagram-data">
 {
-  "title": "LLM 藍隊防禦閘道架構：請求經輸入層、個資防護、提示防護送進本機模型，回答經輸出層檢查後回覆",
+  "title": "LLM 藍隊防禦架構：請求經輸入層、個資防護、提示防護送進本機模型，回答經輸出層檢查後回覆",
   "w": 1000, "h": 380,
   "groups": [{ "x": 203, "y": 22, "w": 592, "h": 118, "label": "輸入端：送進模型前" }],
   "nodes": [
@@ -240,7 +240,7 @@
       <nav class="project-bar" aria-label="專案切換">
         <a class="back" href="#/">全部專案</a>
         <span class="project-switch">
-          <a href="#/projects/blue-team" aria-label="上一個專案：LLM 藍隊防禦閘道">‹ 藍隊防禦</a>
+          <a href="#/projects/blue-team" aria-label="上一個專案：LLM 藍隊防禦">‹ 藍隊防禦</a>
           <a href="#/projects/catalyflow" aria-label="下一個專案：CatalyFlow">CatalyFlow ›</a>
         </span>
       </nav>
@@ -376,7 +376,7 @@
         <a class="back" href="#/">全部專案</a>
         <span class="project-switch">
           <a href="#/projects/mlops" aria-label="上一個專案：MLOps 模型整合治理平台">‹ MLOps 平台</a>
-          <a href="#/projects/blue-team" aria-label="下一個專案：LLM 藍隊防禦閘道">藍隊防禦 ›</a>
+          <a href="#/projects/blue-team" aria-label="下一個專案：LLM 藍隊防禦">藍隊防禦 ›</a>
         </span>
       </nav>
       <header class="project-head">
@@ -542,7 +542,7 @@
             <li>
               <h3>LLM 藍隊防禦專題</h3>
               <p class="meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-              <p>帶領團隊完成可離線部署的 LLM 防護閘道，自訓練中文注入分類器攔截 97% 攻擊。</p>
+              <p>帶領團隊完成可離線部署的 LLM 防護平台，自訓練中文注入分類器攔截 97% 攻擊。</p>
             </li>
             <li>
               <h3>產學合作－次世代 DocAI 系統開發</h3>
