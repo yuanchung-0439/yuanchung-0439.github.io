@@ -11,9 +11,9 @@
   <meta property="og:description" content="LLM 地端部署、安全防護與 MLOps：三個作品的操作影片、系統架構與評測結果。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=fa0f7267">
+  <link rel="stylesheet" href="css/style.css?v=8b92eb8e">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="module" src="js/main.js?v=774cb8cb"></script>
+  <script type="module" src="js/main.js?v=01c758cc"></script>
 </head>
 <body>
   <canvas id="quantum-field" aria-hidden="true"></canvas>
@@ -34,19 +34,29 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- 首頁：姓名與三個專案入口 -->
+    <!-- 首頁：首屏個人介紹，往下是專案入口與關於我 -->
     <section class="view home" data-route="" aria-labelledby="home-title">
-      <div class="home-top">
-        <div class="intro">
-          <p class="intro-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
-          <h1 id="home-title" class="intro-name" data-focus tabindex="-1">鍾鎮遠</h1>
-          <p class="intro-en">CHUNG ZHEN YUAN</p>
-          <p class="intro-role">資訊工程學系四年級｜LLM 系統工程</p>
-          <p class="intro-lead">做能在企業內網跑起來的 LLM 系統：部署、防護、評估與維運。</p>
+      <div class="hero">
+        <p class="intro-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
+        <h1 id="home-title" class="intro-name" data-focus tabindex="-1">鍾鎮遠</h1>
+        <p class="intro-en">CHUNG ZHEN YUAN</p>
+        <p class="intro-role">資訊工程學系四年級｜LLM 系統工程</p>
+        <p class="intro-lead">做能在企業內網跑起來的 LLM 系統：部署、防護、評估與維運。</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#projects">看專案</a>
+          <a class="btn" href="mailto:yuanchung0439@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <a class="scroll-hint" href="#projects" aria-label="往下看專案"><span></span></a>
+      </div>
 
-        <ul id="projects" class="cards" aria-label="專案">
-          <li>
+      <section id="projects" class="home-section" aria-labelledby="projects-title">
+        <header class="section-head reveal">
+          <h2 id="projects-title">代表專案</h2>
+          <p>點開專案，看操作影片、系統架構與成果。</p>
+        </header>
+        <ul class="cards" aria-label="專案">
+          <li class="reveal" style="--delay: 0s">
             <a class="card" href="#/projects/blue-team">
               <span class="card-media"><img src="https://i.ytimg.com/vi/NF91fZv9mG4/maxresdefault.jpg" alt="" width="1280" height="720"></span>
               <span class="card-body">
@@ -57,7 +67,7 @@
               </span>
             </a>
           </li>
-          <li>
+          <li class="reveal" style="--delay: 0.12s">
             <a class="card" href="#/projects/mlops">
               <span class="card-media"><img src="https://i.ytimg.com/vi/8HjWjZNORis/maxresdefault.jpg" alt="" width="1280" height="720"></span>
               <span class="card-body">
@@ -68,7 +78,7 @@
               </span>
             </a>
           </li>
-          <li>
+          <li class="reveal" style="--delay: 0.24s">
             <a class="card" href="#/projects/catalyflow">
               <span class="card-media"><img src="https://i.ytimg.com/vi/lKFSJK-Awcs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
               <span class="card-body">
@@ -80,15 +90,15 @@
             </a>
           </li>
         </ul>
-      </div>
+      </section>
 
-      <section id="about" class="about" aria-labelledby="about-title">
-        <header class="about-head">
+      <section id="about" class="home-section" aria-labelledby="about-title">
+        <header class="section-head reveal">
           <h2 id="about-title">關於我</h2>
           <p>國立臺中科技大學資訊工程學系四年級，關注 LLM 地端部署、安全防護與 MLOps。</p>
         </header>
         <div class="about-grid">
-          <section class="about-col" aria-labelledby="about-exp">
+          <section class="about-col reveal" style="--delay: 0s" aria-labelledby="about-exp">
             <h3 id="about-exp">經歷</h3>
             <ol class="timeline">
               <li>
@@ -114,7 +124,7 @@
             </ul>
           </section>
 
-          <section class="about-col" aria-labelledby="about-skills">
+          <section class="about-col reveal" style="--delay: 0.12s" aria-labelledby="about-skills">
             <h3 id="about-skills">技能</h3>
             <dl class="skills">
               <div><dt>LLM 應用</dt><dd>Ollama、vLLM、LangChain、LangGraph、LangFlow、RAG</dd></div>
@@ -126,7 +136,7 @@
             </dl>
           </section>
 
-          <section class="about-col" aria-labelledby="about-edu">
+          <section class="about-col reveal" style="--delay: 0.24s" aria-labelledby="about-edu">
             <h3 id="about-edu">學歷</h3>
             <div class="edu">
               <h4>國立臺中科技大學 資訊工程學系</h4>
@@ -150,7 +160,7 @@
     <!-- 專案一：LLM 藍隊防禦 -->
     <article class="view project" data-route="projects/blue-team" data-title="LLM 藍隊防禦" aria-labelledby="blue-title">
       <nav class="project-bar" aria-label="專案切換">
-        <a class="back" href="#/">全部專案</a>
+        <a class="back" href="#projects">全部專案</a>
         <span class="project-switch">
           <a href="#/projects/catalyflow" aria-label="上一個專案：CatalyFlow">‹ CatalyFlow</a>
           <a href="#/projects/mlops" aria-label="下一個專案：MLOps 模型整合治理平台">MLOps 平台 ›</a>
@@ -304,7 +314,7 @@
     <!-- 專案二：MLOps 模型整合治理平台 -->
     <article class="view project" data-route="projects/mlops" data-title="MLOps 模型整合治理平台" aria-labelledby="mlops-title">
       <nav class="project-bar" aria-label="專案切換">
-        <a class="back" href="#/">全部專案</a>
+        <a class="back" href="#projects">全部專案</a>
         <span class="project-switch">
           <a href="#/projects/blue-team" aria-label="上一個專案：LLM 藍隊防禦">‹ 藍隊防禦</a>
           <a href="#/projects/catalyflow" aria-label="下一個專案：CatalyFlow">CatalyFlow ›</a>
@@ -440,7 +450,7 @@
     <!-- 專案三：CatalyFlow -->
     <article class="view project" data-route="projects/catalyflow" data-title="CatalyFlow" aria-labelledby="cf-title">
       <nav class="project-bar" aria-label="專案切換">
-        <a class="back" href="#/">全部專案</a>
+        <a class="back" href="#projects">全部專案</a>
         <span class="project-switch">
           <a href="#/projects/mlops" aria-label="上一個專案：MLOps 模型整合治理平台">‹ MLOps 平台</a>
           <a href="#/projects/blue-team" aria-label="下一個專案：LLM 藍隊防禦">藍隊防禦 ›</a>

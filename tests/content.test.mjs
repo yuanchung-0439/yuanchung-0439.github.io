@@ -19,6 +19,25 @@ test('畫面依「首頁 → 三個專案」排列，沒有 JS 時依序顯示',
   assert.doesNotMatch(html, /data-route="[^"]*"[^>]*\shidden/, '畫面不應寫死 hidden');
 });
 
+test('首屏只放個人介紹，專案卡片在首屏之後', () => {
+  const home = view('');
+  const hero = home.slice(home.indexOf('<div class="hero">'), home.indexOf('id="projects"'));
+  assert.ok(hero.includes('id="home-title"'));
+  assert.ok(!hero.includes('class="card"'), '首屏不放專案卡片');
+  assert.match(hero, /class="scroll-hint" href="#projects"/);
+});
+
+test('首屏之後的區塊會在捲到時浮現', () => {
+  const home = view('');
+  const below = home.slice(home.indexOf('id="projects"'));
+  assert.ok((below.match(/class="[^"]*\breveal\b/g) || []).length >= 6, '專案與關於我的區塊要有浮現效果');
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.js \.reveal\s*\{[^}]*opacity:\s*0/, '只有 JS 生效時才先隱藏，沒有 JS 時內容照常顯示');
+  assert.match(css, /@media print[\s\S]*\.reveal/, '列印時要顯示全部內容');
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /prefers-reduced-motion/, '減少動態效果時直接顯示');
+});
+
 test('首頁依「個人介紹 → 專案卡片 → 關於我」排列', () => {
   const home = view('');
   const cards = [...home.matchAll(/<a class="card" href="#\/projects\/([\w-]+)"/g)].map((m) => m[1]);
@@ -40,7 +59,7 @@ test('每個專案頁都有返回、上一個／下一個與四個分頁', () =>
     const page = view(`projects/${p}`);
     const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
     const next = PROJECTS[(i + 1) % PROJECTS.length];
-    assert.ok(page.includes('class="back" href="#/"'), `${p} 缺少返回`);
+    assert.ok(page.includes('class="back" href="#projects"'), `${p} 的「全部專案」要回到首頁的專案區`);
     const sw = page.slice(page.indexOf('class="project-switch"'), page.indexOf('</nav>'));
     assert.deepEqual([...sw.matchAll(/href="#\/projects\/([\w-]+)"/g)].map((m) => m[1]), [prev, next], `${p} 的上一個／下一個錯了`);
     assert.equal((page.match(/role="tab"/g) ?? []).length, 4, `${p} 應有四個分頁`);

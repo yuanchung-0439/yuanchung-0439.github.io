@@ -218,19 +218,116 @@ main {
   display: none;
 }
 
-/* 首頁：第一屏是個人介紹與專案卡片，往下是關於我 */
+/* 首頁：首屏個人介紹，往下是專案與關於我 */
 
-.home-top {
+.hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(28px, 5vh, 56px);
-  min-height: calc(100vh - var(--header-h) - 96px);
+  min-height: calc(100vh - var(--header-h) - 40px);
+  min-height: calc(100svh - var(--header-h) - 40px);
+  padding-bottom: 88px;
 }
 
-#projects,
-#about {
-  scroll-margin-top: calc(var(--header-h) + 24px);
+.home-section {
+  padding-top: 96px;
+  scroll-margin-top: calc(var(--header-h) - 48px);
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.section-head p {
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--ink-strong);
+  font-weight: 600;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--cyan);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--cyan), var(--violet));
+  color: var(--bg);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 24px;
+  height: 38px;
+  margin-left: -12px;
+  border: 1.5px solid var(--muted);
+  border-radius: 12px;
+}
+
+.scroll-hint span {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--cyan);
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* 捲到時浮現；只在 JS 生效時先隱藏，沒有 JS 時內容照常顯示 */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .intro-kicker {
@@ -241,7 +338,7 @@ main {
 }
 
 .intro-name {
-  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-size: clamp(3.2rem, 10vw, 6.5rem);
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.1;
@@ -252,7 +349,7 @@ main {
 }
 
 .intro-en {
-  margin: 6px 0 18px;
+  margin: 10px 0 28px;
   color: var(--muted);
   font-size: 0.95rem;
   letter-spacing: 0.32em;
@@ -885,23 +982,6 @@ tbody tr:last-child > * {
 
 /* 關於我 */
 
-.about {
-  margin-top: 72px;
-}
-
-.about-head {
-  margin-bottom: 28px;
-}
-
-.about-head h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-}
-
-.about-head p {
-  margin: 0;
-}
-
 .about-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
@@ -1181,6 +1261,25 @@ tbody tr:last-child > * {
   .js .view[hidden],
   [role="tabpanel"][hidden] {
     display: block !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-actions,
+  .scroll-hint {
+    display: none;
+  }
+
+  .home-section {
+    padding-top: 8mm;
   }
 
   main {
