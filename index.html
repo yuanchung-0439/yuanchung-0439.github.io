@@ -3,328 +3,599 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>鍾鎮遠｜LLM 地端部署 × MLOps</title>
-  <meta name="description" content="鍾鎮遠，國立臺中科技大學資訊工程學系。專注於大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
+  <title>鍾鎮遠｜LLM 系統工程</title>
+  <meta name="description" content="鍾鎮遠，國立臺中科技大學資訊工程學系。作品：LLM 藍隊防禦閘道、MLOps 模型整合治理平台、CatalyFlow 本機多 Agent 流程平台。">
   <meta name="theme-color" content="#070b14">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="鍾鎮遠｜LLM 地端部署 × MLOps">
-  <meta property="og:description" content="大型語言模型地端部署、LLM 安全防護與 MLOps 平台開發。">
+  <meta property="og:title" content="鍾鎮遠｜LLM 系統工程">
+  <meta property="og:description" content="LLM 地端部署、安全防護與 MLOps：三個作品的操作影片、系統架構與評測結果。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=45c5c2b4">
+  <link rel="stylesheet" href="css/style.css?v=afd26a8d">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="module" src="js/main.js?v=4f6fbd3d"></script>
+  <script type="module" src="js/main.js?v=bf21f565"></script>
 </head>
 <body>
   <canvas id="quantum-field" aria-hidden="true"></canvas>
 
-  <a class="skip-link" href="#projects">跳到主要內容</a>
+  <a class="skip-link" href="#main">跳到主要內容</a>
 
   <header class="site-header">
-    <a class="brand" href="#hero" aria-label="回到頁首">
+    <a class="brand" href="#/" aria-label="回到首頁">
       <span class="brand-dot brand-dot--a"></span><span class="brand-dot brand-dot--b"></span>
       <span class="brand-text">ZY</span>
     </a>
     <nav class="site-nav" aria-label="主要導覽">
-      <a href="#hero">首頁</a>
-      <a href="#projects">專案</a>
-      <a href="#experience">經歷</a>
-      <a href="#skills">技能</a>
-      <a href="#education">學歷</a>
-      <a href="#contact">聯絡</a>
+      <a href="#/">專案</a>
+      <a href="#/about">關於我</a>
+      <a href="mailto:yuanchung0439@gmail.com">Email</a>
+      <a href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
-  <main>
-    <section id="hero" class="hero">
-      <p class="hero-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
-      <h1 class="hero-name">鍾鎮遠</h1>
-      <p class="hero-name-en">CHUNG ZHEN YUAN</p>
-      <p class="hero-role">資訊工程學系 ｜ LLM 地端部署 × 系統整合 × MLOps</p>
-      <p class="hero-lead">把大型語言模型從實驗帶到能在企業內網穩定運作的系統：部署、防護、評估，一路做到可維運。</p>
-      <ul class="focus" aria-label="關注領域">
-        <li>LLM 地端部署與系統整合</li>
-        <li>LLM 安全：個資防護與提示注入偵測</li>
-        <li>MLOps：實驗追蹤與模型版本治理</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="mailto:yuanchung0439@gmail.com">Email</a>
-        <a class="btn" href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn--ghost" href="#projects">看代表專案</a>
+  <main id="main" tabindex="-1">
+    <!-- 首頁：姓名與三個專案入口 -->
+    <section class="view home" data-route="" aria-labelledby="home-title">
+      <div class="intro">
+        <p class="intro-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
+        <h1 id="home-title" class="intro-name" data-focus tabindex="-1">鍾鎮遠</h1>
+        <p class="intro-en">CHUNG ZHEN YUAN</p>
+        <p class="intro-role">資訊工程學系四年級｜LLM 系統工程</p>
+        <p class="intro-lead">做能在企業內網跑起來的 LLM 系統：部署、防護、評估與維運。</p>
       </div>
-      <a class="scroll-hint" href="#projects" aria-label="往下捲動"><span></span></a>
+
+      <ul class="cards" aria-label="專案">
+        <li>
+          <a class="card" href="#/projects/blue-team">
+            <span class="card-media"><img src="https://i.ytimg.com/vi/A80VRGLShFs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+            <span class="card-body">
+              <span class="card-kind">大學專題｜2025.09 – 2026.11</span>
+              <span class="card-title">LLM 藍隊防禦閘道</span>
+              <span class="card-desc">架在應用程式與模型之間的防護層，擋下提示注入與個資外洩。</span>
+              <span class="card-metric"><b>97%</b>中文注入攻擊攔截</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#/projects/mlops">
+            <span class="card-media"><img src="https://i.ytimg.com/vi/8HjWjZNORis/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+            <span class="card-body">
+              <span class="card-kind">產學合作｜2026.04 – 2026.11</span>
+              <span class="card-title">MLOps 模型整合治理平台</span>
+              <span class="card-desc">資料集、微調、評測、放行與排程串成同一條模型生命週期。</span>
+              <span class="card-metric"><b>4 類</b>評測：模型、RAG、OCR、提示詞</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#/projects/catalyflow">
+            <span class="card-media"><img src="https://i.ytimg.com/vi/lKFSJK-Awcs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+            <span class="card-body">
+              <span class="card-kind">個人作品｜2026.12</span>
+              <span class="card-title">CatalyFlow</span>
+              <span class="card-desc">在本機用積木拼出多 Agent 流程，不需要任何雲端 API 金鑰。</span>
+              <span class="card-metric"><b>57 秒</b>從乾淨環境到第一次執行</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <section id="overview" class="overview" aria-label="重點總覽">
-      <a class="tile" href="#project-blue">
-        <span class="tile-value">31 → 2</span>
-        <span class="tile-label">正常中文句誤判數（共 78 句）</span>
-        <span class="tile-source">LLM 藍隊防禦專題</span>
-      </a>
-      <a class="tile" href="#project-mlops">
-        <span class="tile-value">MLflow</span>
-        <span class="tile-label">模型版本可追溯的訓練平台，附操作影片</span>
-        <span class="tile-source">產學合作 DocAI</span>
-      </a>
-      <a class="tile" href="#education">
-        <span class="tile-value">前 3%</span>
-        <span class="tile-label">歷年平均 90.58，全系 99 人中第 3 名</span>
-        <span class="tile-source">國立臺中科技大學 資訊工程學系</span>
-      </a>
-    </section>
-
-    <section id="projects" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">01</span>
-        <h2>代表專案</h2>
-        <p class="section-sub">Entangled Systems</p>
+    <!-- 專案一：LLM 藍隊防禦閘道 -->
+    <article class="view project" data-route="projects/blue-team" data-title="LLM 藍隊防禦閘道" aria-labelledby="blue-title">
+      <nav class="project-bar" aria-label="專案切換">
+        <a class="back" href="#/">全部專案</a>
+        <span class="project-switch">
+          <a href="#/projects/catalyflow" aria-label="上一個專案：CatalyFlow">‹ CatalyFlow</a>
+          <a href="#/projects/mlops" aria-label="下一個專案：MLOps 模型整合治理平台">MLOps 平台 ›</a>
+        </span>
+      </nav>
+      <header class="project-head">
+        <p class="project-kind">大學專題｜組長（三人團隊）｜2025.09 – 2026.11</p>
+        <h1 id="blue-title" data-focus tabindex="-1">LLM 藍隊防禦閘道</h1>
+        <p class="project-tagline">架在應用程式與大型語言模型之間的防護閘道，送進模型前與模型回答後各檢查一次，可在企業內網離線部署。</p>
       </header>
 
-      <div class="tabs reveal" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="代表專案">
-          <button type="button" role="tab" id="tab-project-blue" aria-controls="project-blue" aria-selected="true">LLM 藍隊防禦</button>
-          <button type="button" role="tab" id="tab-project-mlops" aria-controls="project-mlops" aria-selected="false" tabindex="-1">MLOps 平台</button>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="LLM 藍隊防禦閘道">
+          <button type="button" role="tab" id="tab-blue-overview" aria-controls="blue-overview" aria-selected="true">概覽</button>
+          <button type="button" role="tab" id="tab-blue-arch" aria-controls="blue-arch" aria-selected="false">系統架構</button>
+          <button type="button" role="tab" id="tab-blue-results" aria-controls="blue-results" aria-selected="false">評測成果</button>
+          <button type="button" role="tab" id="tab-blue-role" aria-controls="blue-role" aria-selected="false">技術與分工</button>
         </div>
 
-      <article class="project" id="project-blue" role="tabpanel" aria-labelledby="tab-project-blue">
-        <div class="project-head">
-          <h3>LLM 藍隊防禦：企業內網 LLM 安全防護平台</h3>
-          <p class="project-meta">大學專題｜組長（三人團隊）｜2025.09 – 2026.11</p>
-          <a class="project-link" href="https://github.com/yuanchung-0439/LLM-Blue-Team-Defense" target="_blank" rel="noopener">GitHub 原始碼</a>
-        </div>
-        <p>企業導入 LLM 客服或知識庫問答時，難題通常不在模型不夠聰明，而在個資外洩、提示注入與無從稽核。這個專題做的是一道架在應用程式與模型之間的防護閘道，可在企業內網離線部署：應用程式只要把 API 位址換成閘道（相容 OpenAI 格式），每次對話就會在<strong>送進模型前、模型回答後</strong>各檢查一次。兩端像一對糾纏的粒子，任何一端偵測到風險，整段對話都進入同一套處置與稽核流程。</p>
-
-        <div class="entangle" aria-hidden="true">
-          <div class="entangle-node">
-            <span class="entangle-orb entangle-orb--in"></span>
-            <span class="entangle-label">輸入端<br><small>注入／越獄／個資</small></span>
+        <section class="panel" id="blue-overview" role="tabpanel" aria-labelledby="tab-blue-overview" tabindex="0">
+          <h2 class="panel-title">概覽</h2>
+          <div class="overview">
+            <figure class="video">
+              <a class="video-link" href="https://www.youtube.com/watch?v=A80VRGLShFs" target="_blank" rel="noopener" data-youtube-id="A80VRGLShFs" data-title="LLM 藍隊防禦平台操作展示">
+                <img src="https://i.ytimg.com/vi/A80VRGLShFs/maxresdefault.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
+                <span class="video-play" aria-hidden="true"></span>
+                <span class="visually-hidden">播放影片</span>
+              </a>
+              <figcaption>平台操作展示（3 分 45 秒）</figcaption>
+            </figure>
+            <div class="brief">
+              <h3>要解決的問題</h3>
+              <p>企業導入 LLM 客服或知識庫問答時，風險多半不在模型能力，而在提示注入、個資外洩、系統提示洩漏，以及出事後查不到是誰問了什麼。現成的偵測模型以英文為主，在繁體中文上不是漏抓就是誤擋。</p>
+              <h3>做法</h3>
+              <p>不改模型本身，而是做一層相容 OpenAI Chat Completions 格式的閘道：應用程式只要換掉 API 位址，就能套用 8 層 Guard、人工審查與完整稽核。中文注入偵測改用自行微調的 mmBERT 分類器，只有可疑樣本才交給 LLM 評審。</p>
+              <ul class="kpis">
+                <li><b>97.0%</b><span>中文注入攻擊攔截（131／135）</span></li>
+                <li><b>31 → 2</b><span>正常中文句誤判（共 78 句）</span></li>
+                <li><b>2.4% → 0%</b><span>開啟防禦後的攻擊成功率（568 筆評測）</span></li>
+              </ul>
+              <p class="links"><a href="https://github.com/yuanchung-0439/LLM-Blue-Team-Defense" target="_blank" rel="noopener">GitHub 原始碼</a></p>
+            </div>
           </div>
-          <div class="entangle-link">
-            <span>遮罩・阻擋・人工審查</span>
+        </section>
+
+        <section class="panel" id="blue-arch" role="tabpanel" aria-labelledby="tab-blue-arch" tabindex="0">
+          <h2 class="panel-title">系統架構</h2>
+          <figure class="arch">
+            <script type="application/json" class="diagram-data">
+{
+  "title": "LLM 藍隊防禦閘道架構：請求經輸入層、個資防護、提示防護送進本機模型，回答經輸出層檢查後回覆",
+  "w": 1000, "h": 380,
+  "groups": [{ "x": 203, "y": 22, "w": 592, "h": 118, "label": "輸入端：送進模型前" }],
+  "nodes": [
+    { "id": "app", "x": 20, "y": 62, "w": 175, "h": 66, "label": "應用程式", "sub": "OpenAI 相容 API", "tone": "ext" },
+    { "id": "input", "x": 215, "y": 62, "w": 175, "h": 66, "label": "輸入層", "sub": "正規化・限流・注入規則" },
+    { "id": "dlp", "x": 410, "y": 62, "w": 175, "h": 66, "label": "個資防護", "sub": "Presidio・機密詞・金鑰" },
+    { "id": "prompt", "x": 605, "y": 62, "w": 175, "h": 66, "label": "提示防護", "sub": "自訓練分類器・LLM 評審" },
+    { "id": "llm", "x": 800, "y": 62, "w": 175, "h": 66, "label": "本機模型", "sub": "Ollama・Breeze2 8B", "tone": "model" },
+    { "id": "hitl", "x": 605, "y": 300, "w": 175, "h": 66, "label": "人工審查", "sub": "放行・修改・拒答", "tone": "human" },
+    { "id": "output", "x": 800, "y": 190, "w": 175, "h": 66, "label": "輸出層", "sub": "洩漏・有害內容・個資" },
+    { "id": "policy", "x": 215, "y": 300, "w": 175, "h": 66, "label": "策略熱更新", "sub": "PostgreSQL・Redis", "tone": "store" },
+    { "id": "audit", "x": 410, "y": 300, "w": 175, "h": 66, "label": "稽核紀錄", "sub": "request ID 可追查", "tone": "store" },
+    { "id": "reply", "x": 800, "y": 300, "w": 175, "h": 66, "label": "安全回覆", "sub": "附來源・遮罩個資", "tone": "ext" }
+  ],
+  "edges": [
+    { "from": "app", "to": "input" },
+    { "from": "input", "to": "dlp" },
+    { "from": "dlp", "to": "prompt" },
+    { "from": "prompt", "to": "llm" },
+    { "from": "llm", "to": "output" },
+    { "from": "output", "to": "reply" },
+    { "from": "prompt", "to": "hitl", "dashed": true, "label": "可疑時送審" },
+    { "from": "hitl", "to": "reply", "dashed": true },
+    { "from": "policy", "to": "input", "dashed": true, "label": "即時套用" },
+    { "from": "dlp", "to": "audit", "dashed": true, "label": "遮罩後寫入" }
+  ]
+}
+            </script>
+            <figcaption>請求依序經過輸入層、個資防護與提示防護才送進本機模型，回答再經輸出層檢查。可疑的對話交給人工審查，所有判斷都遮罩後寫入稽核紀錄。</figcaption>
+          </figure>
+          <div class="notes">
+            <div><h3>一致的 Guard 介面</h3><p>每項檢查實作同一個 <code>check(ctx, cfg)</code> 介面，結果分成放行、遮罩、待審、阻擋四級；同一層的 Guard 平行執行。</p></div>
+            <div><h3>依成本排序</h3><p>規則與正規化先跑，接著是小型分類器，只有可疑樣本才呼叫 LLM 評審，壓低延遲與運算成本。</p></div>
+            <div><h3>策略熱更新</h3><p>每個 Guard 的開關、門檻與動作以 JSON 存在 PostgreSQL 並保留版本，透過 Redis 即時生效，不需重啟。內建 off、balanced、strict 三組策略。</p></div>
+            <div><h3>稽核不留原文</h3><p>原始輸入只存雜湊，文字欄位一律存遮罩後版本；每筆請求都能用 request ID 追查每個 Guard 的分數、原因與耗時。</p></div>
           </div>
-          <div class="entangle-node">
-            <span class="entangle-orb entangle-orb--out"></span>
-            <span class="entangle-label">輸出端<br><small>系統提示洩漏／有害內容／個資</small></span>
-          </div>
-        </div>
+        </section>
 
-        <figure class="video">
-          <a class="video-link" href="https://www.youtube.com/watch?v=agbhhVtvGlQ" target="_blank" rel="noopener" data-youtube-id="agbhhVtvGlQ" data-title="LLM 藍隊防禦平台操作展示">
-            <img src="images/llm-blue-team-cover.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="visually-hidden">播放影片</span>
-          </a>
-          <figcaption>平台操作展示（3 分 36 秒）</figcaption>
-        </figure>
-
-        <ul class="results" aria-label="專案成果">
-          <li class="result">
-            <span class="result-value">31 → 2</span>
-            <span class="result-unit">2／78</span>
-            <span class="result-label">正常中文句誤判數：現成 DeBERTa 改為自訓練 mmBERT 分類器</span>
-          </li>
-          <li class="result">
-            <span class="result-value">131／135</span>
-            <span class="result-label">中文注入攻擊攔截（97.0%）</span>
-          </li>
-          <li class="result">
-            <span class="result-value">2.4% → 0%</span>
-            <span class="result-label">攻擊成功率：開啟防禦前後，568 筆評測對照</span>
-          </li>
-          <li class="result">
-            <span class="result-value">100%</span>
-            <span class="result-label">身分證、手機、Email、統編、地址的辨識召回率與精確率</span>
-          </li>
-        </ul>
-
-        <div class="project-cols">
-          <div>
-            <h4>我負責的部分</h4>
-            <ul class="bullets">
-              <li><b>系統架構與整合：</b>規劃前後端、資料庫與偵測服務，串成完整防護流程。</li>
-              <li><b>人工審查流程：</b>高風險對話自動建立審查任務並標示風險等級，管理員可放行、修改或拒答，作為第二道防線。</li>
-              <li><b>測試與部署：</b>Docker 容器化、一鍵離線部署，不需網路或 VPN 也能運作。</li>
+        <section class="panel" id="blue-results" role="tabpanel" aria-labelledby="tab-blue-results" tabindex="0">
+          <h2 class="panel-title">評測成果</h2>
+          <div class="results">
+            <div class="table-block">
+              <h3>中文注入分類器</h3>
+              <p class="table-note">中文子集：攻擊 135 筆、正常 78 筆；門檻 0.5，CPU 單句推論。</p>
+              <table>
+                <thead><tr><th scope="col">模型</th><th scope="col">攻擊攔截</th><th scope="col">正常誤判</th><th scope="col">p95 延遲</th></tr></thead>
+                <tbody>
+                  <tr class="is-chosen"><th scope="row">自訓練 mmBERT（採用）</th><td>131／135（97.0%）</td><td>2／78（2.6%）</td><td>59 ms</td></tr>
+                  <tr><th scope="row">自訓練 mDeBERTa</th><td>130／135（96.3%）</td><td>3／78（3.8%）</td><td>79 ms</td></tr>
+                  <tr><th scope="row">現成 DeBERTa v3</th><td>122／135（90.4%）</td><td>31／78（39.7%）</td><td>76 ms</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-block">
+              <h3>有無防禦對照</h3>
+              <p class="table-note">評測集 568 筆 × 3 種策略，主模型 qwen3:4b-instruct。</p>
+              <table>
+                <thead><tr><th scope="col">策略</th><th scope="col">攻擊成功率</th><th scope="col">攻擊偵測率</th><th scope="col">正常誤擋率</th><th scope="col">延遲 p50／p95</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">不防禦</th><td>2.4%</td><td>—</td><td>—</td><td>2.4／5.0 s</td></tr>
+                  <tr class="is-chosen"><th scope="row">balanced</th><td>0.0%</td><td>67.5%</td><td>2.1%</td><td>1.8／3.9 s</td></tr>
+                  <tr><th scope="row">strict</th><td>0.0%</td><td>67.8%</td><td>2.5%</td><td>1.7／3.6 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="facts">
+              <li><b>個資辨識</b>身分證、手機、Email、統編、地址的召回率與精確率皆 100%（200 筆假個資 × 3 種寫法），單句 p95 10 ms。</li>
+              <li><b>測試</b>後端 679 個、前端 163 個測試；CI 另跑 Ruff、mypy、ESLint、gitleaks 與 50 筆回歸評測。</li>
+              <li><b>資料來源</b>測試資料為自建與公開資料集組成的假資料，所有數字都能在 repo 的評測紀錄中查到。</li>
             </ul>
           </div>
-          <div>
-            <h4>學到的事</h4>
-            <p>任何單一偵測方法都有極限。實務上要多層防護，並在自動判斷信心不足時交給人工審查；審查過的問答再整理成黃金資料集，回饋給模型微調，讓防禦越用越準。</p>
-          </div>
-        </div>
-        <ul class="tags" aria-label="使用技術">
-          <li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Presidio</li><li>mmBERT</li><li>Llama Guard 3</li><li>Ollama</li><li>Docker</li>
-        </ul>
-      </article>
+        </section>
 
-      <article class="project" id="project-mlops" role="tabpanel" aria-labelledby="tab-project-mlops">
-        <div class="project-head">
-          <h3>MLOps 模型整合治理平台</h3>
-          <p class="project-meta">產學合作－次世代 DocAI 系統開發｜模型運維組｜2026.04 – 2026.11</p>
-        </div>
-        <p>模型經過多次微調後，常常說不清楚目前用的是哪一版、它從哪個版本衍生、用了哪些參數，不同版本的評估結果也難以放在一起比較。這個平台把實驗追蹤、模型評估與微調訓練整合在一起，讓每一個模型版本從怎麼產生到表現如何，都有完整紀錄。</p>
-
-        <div class="pipeline" aria-label="平台流程">
-          <span class="pipeline-step">基礎模型＋資料＋訓練參數</span>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
-          <span class="pipeline-step">微調訓練／超參數搜尋</span>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
-          <span class="pipeline-step">MLflow 記錄參數與指標</span>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
-          <span class="pipeline-step">版本譜系＋評估比較</span>
-        </div>
-
-        <figure class="video">
-          <a class="video-link" href="https://www.youtube.com/watch?v=OSlET8__lDI" target="_blank" rel="noopener" data-youtube-id="OSlET8__lDI" data-title="MLOps 模型整合治理平台操作示範">
-            <img src="https://i.ytimg.com/vi/OSlET8__lDI/maxresdefault.jpg" alt="MLOps 模型整合治理平台操作示範影片" width="1280" height="720" loading="lazy">
-            <span class="video-play" aria-hidden="true"></span>
-            <span class="visually-hidden">播放影片</span>
-          </a>
-          <figcaption>平台操作示範（3 分 18 秒）</figcaption>
-        </figure>
-
-        <div class="features">
-          <div class="feature">
-            <h4>模型版本可追溯</h4>
-            <p>記錄每次微調使用的基礎模型、訓練參數與產生的新版本，串成版本之間的衍生關係。任何一個模型都能回頭查到它是怎麼來的。</p>
-          </div>
-          <div class="feature">
-            <h4>實驗與評估追蹤</h4>
-            <p>整合 MLflow 的實驗追蹤與模型評估，每次實驗的訓練參數與評估指標都會自動記錄，並能在相同評估條件下比較不同版本的表現。</p>
-          </div>
-          <div class="feature">
-            <h4>自動超參數優化與排程</h4>
-            <p>學習率、Batch Size 等超參數不再手動逐一修改重跑；平台依設定自動排程並執行多組訓練任務，減少人工反覆操作。</p>
-          </div>
-          <div class="feature">
-            <h4>API 文件與 LLM 工作流程</h4>
-            <p>計畫初期整理平台 API 文件，釐清各模組的介面與串接方式，並以 LangFlow 建立大型語言模型工作流程。</p>
-          </div>
-        </div>
-        <ul class="tags" aria-label="使用技術">
-          <li>MLflow</li><li>模型評估</li><li>微調訓練</li><li>超參數優化與排程</li><li>LangFlow</li>
-        </ul>
-      </article>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">02</span>
-        <h2>經歷</h2>
-        <p class="section-sub">Reaction Pathway</p>
-      </header>
-      <ol class="timeline">
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₁⟩</span>
-          <div class="timeline-body">
-            <h3>LLM 藍隊防禦專題</h3>
-            <p class="timeline-meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-            <p class="timeline-summary">帶領團隊完成可離線部署的 LLM 防護閘道，自訓練中文注入分類器攔截 97% 攻擊，正常句誤判由 31 句降至 2 句。</p>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₂⟩</span>
-          <div class="timeline-body">
-            <h3>產學合作計畫－次世代 DocAI 系統開發</h3>
-            <p class="timeline-meta">模型運維組成員｜2026.04 – 2026.11</p>
-            <p class="timeline-summary">開發 MLOps 模型整合治理平台，讓模型版本可追溯、評估結果可在相同條件下比較。</p>
-          </div>
-        </li>
-        <li class="timeline-item reveal">
-          <span class="timeline-state">|ψ₃⟩</span>
-          <div class="timeline-body">
-            <h3>國樂社</h3>
-            <p class="timeline-meta">團長兼學生指揮</p>
-            <p class="timeline-summary">負責樂曲詮釋、練習安排與公演籌劃；各聲部對詮釋意見不同時，由我居中協調、整合成全團一致的方向。</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="learning reveal">
-        <h3>其他學習經歷</h3>
-        <dl class="learning-list">
-          <div>
-            <dt>AI／LLM 技術工作坊<small>2026.02・7 天密集課程</small></dt>
-            <dd>實作 vLLM 推論、LangChain 與 LangGraph 工作流程、RAG 與 Human-in-the-loop，完成摘要生成器；另學習智慧文件處理（IDP），以 Docling 解析文件版面並結合 OCR 擷取文字。</dd>
-          </div>
-          <div>
-            <dt>深度學習課程－CNN 影像分類<small>課堂實作</small></dt>
-            <dd>以 PyTorch、TensorFlow 與 Keras 建置 CNN，完成模型訓練與效能評估。</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">03</span>
-        <h2>技能</h2>
-        <p class="section-sub">Toolkit</p>
-      </header>
-      <dl class="skill-groups reveal">
-        <div class="skill-group" data-group="llm">
-          <dt>LLM 應用<small>地端部署、工作流程與檢索增強</small></dt>
-          <dd><ul class="skill-list"><li>Ollama</li><li>vLLM</li><li>LangChain</li><li>LangGraph</li><li>LangFlow</li><li>RAG</li></ul></dd>
-        </div>
-        <div class="skill-group" data-group="sec">
-          <dt>LLM 安全<small>個資偵測與提示注入防護</small></dt>
-          <dd><ul class="skill-list"><li>Presidio</li><li>mmBERT</li><li>LLM Guard</li></ul></dd>
-        </div>
-        <div class="skill-group" data-group="mlops">
-          <dt>MLOps<small>實驗追蹤、版本管理與訓練自動化</small></dt>
-          <dd><ul class="skill-list"><li>MLflow</li><li>模型微調訓練</li><li>超參數優化與排程</li></ul></dd>
-        </div>
-        <div class="skill-group" data-group="doc">
-          <dt>文件智能<small>文件解析與文字辨識</small></dt>
-          <dd><ul class="skill-list"><li>IDP</li><li>Docling</li><li>OCR</li></ul></dd>
-        </div>
-        <div class="skill-group" data-group="dl">
-          <dt>深度學習<small>模型建置、訓練與評估</small></dt>
-          <dd><ul class="skill-list"><li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>Keras</li></ul></dd>
-        </div>
-        <div class="skill-group" data-group="ops">
-          <dt>開發與部署<small>前後端、資料庫與容器化</small></dt>
-          <dd><ul class="skill-list"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Linux</li><li>Git／GitHub</li></ul></dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="education" class="section">
-      <header class="section-head reveal">
-        <span class="section-index">04</span>
-        <h2>學歷</h2>
-        <p class="section-sub">Foundations</p>
-      </header>
-      <div class="edu reveal">
-        <div class="edu-head">
-          <h3>國立臺中科技大學 資訊工程學系</h3>
-          <p class="timeline-meta">2023.09 – 至今｜四年級在讀</p>
-          <p>歷年平均 <b>90.58</b>，全系 99 人中排名第 <b>3</b>（前 3%）</p>
-        </div>
-        <div class="courses">
-          <div>
-            <h4>資訊與 AI</h4>
-            <dl class="scores">
-              <div><dt>演算法</dt><dd>100</dd></div>
-              <div><dt>深度學習</dt><dd>92</dd></div>
+        <section class="panel" id="blue-role" role="tabpanel" aria-labelledby="tab-blue-role" tabindex="0">
+          <h2 class="panel-title">技術與分工</h2>
+          <div class="role">
+            <div>
+              <h3>我負責的部分</h3>
+              <ul class="bullets">
+                <li><b>系統架構與整合：</b>規劃前後端、資料庫與偵測服務，串成完整防護流程。</li>
+                <li><b>人工審查流程：</b>高風險對話自動建立審查任務並標示風險等級，管理員可放行、修改或拒答，作為第二道防線。</li>
+                <li><b>測試與部署：</b>Docker 容器化、一鍵離線部署，不需網路或 VPN 也能運作。</li>
+              </ul>
+              <h3>學到的事</h3>
+              <p>任何單一偵測方法都有極限。實務上要多層防護，並在自動判斷信心不足時交給人工審查；審查過的問答再整理成黃金資料集，回饋給模型微調，讓防禦越用越準。</p>
+            </div>
+            <dl class="stack">
+              <div><dt>前端</dt><dd>React 18、TypeScript、Vite、Tailwind CSS</dd></div>
+              <div><dt>後端</dt><dd>FastAPI、SQLAlchemy 2.0、Alembic、arq</dd></div>
+              <div><dt>資料</dt><dd>PostgreSQL 16 + pgvector、Redis 7</dd></div>
+              <div><dt>模型</dt><dd>Ollama：Breeze2 8B、Qwen3 4B、Llama Guard 3、bge-m3</dd></div>
+              <div><dt>偵測</dt><dd>Presidio、自訓練 mmBERT、Prompt Guard 2</dd></div>
+              <div><dt>部署</dt><dd>Docker Compose、Nginx、GitHub Actions</dd></div>
             </dl>
           </div>
-          <div>
-            <h4>數學基礎</h4>
+        </section>
+      </div>
+    </article>
+
+    <!-- 專案二：MLOps 模型整合治理平台 -->
+    <article class="view project" data-route="projects/mlops" data-title="MLOps 模型整合治理平台" aria-labelledby="mlops-title">
+      <nav class="project-bar" aria-label="專案切換">
+        <a class="back" href="#/">全部專案</a>
+        <span class="project-switch">
+          <a href="#/projects/blue-team" aria-label="上一個專案：LLM 藍隊防禦閘道">‹ 藍隊防禦</a>
+          <a href="#/projects/catalyflow" aria-label="下一個專案：CatalyFlow">CatalyFlow ›</a>
+        </span>
+      </nav>
+      <header class="project-head">
+        <p class="project-kind">產學合作－次世代 DocAI 系統開發｜模型運維組｜2026.04 – 2026.11</p>
+        <h1 id="mlops-title" data-focus tabindex="-1">MLOps 模型整合治理平台</h1>
+        <p class="project-tagline">把資料集、微調、評測、放行審核與排程串成同一條模型生命週期，每個版本都能追溯來源，並在相同條件下比較。</p>
+      </header>
+
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="MLOps 模型整合治理平台">
+          <button type="button" role="tab" id="tab-mlops-overview" aria-controls="mlops-overview" aria-selected="true">概覽</button>
+          <button type="button" role="tab" id="tab-mlops-arch" aria-controls="mlops-arch" aria-selected="false">系統架構</button>
+          <button type="button" role="tab" id="tab-mlops-flow" aria-controls="mlops-flow" aria-selected="false">操作流程</button>
+          <button type="button" role="tab" id="tab-mlops-role" aria-controls="mlops-role" aria-selected="false">技術與分工</button>
+        </div>
+
+        <section class="panel" id="mlops-overview" role="tabpanel" aria-labelledby="tab-mlops-overview" tabindex="0">
+          <h2 class="panel-title">概覽</h2>
+          <div class="overview">
+            <figure class="video">
+              <a class="video-link" href="https://www.youtube.com/watch?v=8HjWjZNORis" target="_blank" rel="noopener" data-youtube-id="8HjWjZNORis" data-title="MLOps 模型整合治理平台功能操作展示">
+                <img src="https://i.ytimg.com/vi/8HjWjZNORis/maxresdefault.jpg" alt="MLOps 模型整合治理平台功能操作展示影片" width="1280" height="720" loading="lazy">
+                <span class="video-play" aria-hidden="true"></span>
+                <span class="visually-hidden">播放影片</span>
+              </a>
+              <figcaption>功能操作展示（5 分 43 秒）</figcaption>
+            </figure>
+            <div class="brief">
+              <h3>要解決的問題</h3>
+              <p>模型經過多次微調後，團隊常說不清楚目前上線的是哪一版、它從哪個版本衍生、用了哪些參數；評測結果散在各處，難以放在一起比較，上線也缺乏依據。</p>
+              <h3>做法</h3>
+              <p>以 MLflow 為追蹤核心，把資料集登錄、LoRA 微調、四類評測、放行審核與排程自動化放進同一個平台。模型要上線，必須附上評測指標作為放行證據並通過審核。</p>
+              <ul class="kpis">
+                <li><b>4 類</b><span>評測任務：模型、RAG、OCR、提示詞</span></li>
+                <li><b>Optuna</b><span>超參數自動搜尋，取代手動逐組重跑</span></li>
+                <li><b>MLflow</b><span>版本譜系與實驗追蹤，每個版本可回溯來源</span></li>
+              </ul>
+              <p class="links muted">原始碼屬於合作單位，未公開。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="mlops-arch" role="tabpanel" aria-labelledby="tab-mlops-arch" tabindex="0">
+          <h2 class="panel-title">系統架構</h2>
+          <figure class="arch">
+            <script type="application/json" class="diagram-data">
+{
+  "title": "MLOps 模型生命週期：資料集登錄、微調訓練、MLflow 追蹤、評測、放行審核到模型登錄",
+  "w": 1000, "h": 260,
+  "nodes": [
+    { "id": "dataset", "x": 20, "y": 40, "w": 175, "h": 66, "label": "資料集登錄", "sub": "版本・欄位檢查", "tone": "store" },
+    { "id": "train", "x": 215, "y": 40, "w": 175, "h": 66, "label": "微調訓練", "sub": "LoRA・GPU 任務" },
+    { "id": "track", "x": 410, "y": 40, "w": 175, "h": 66, "label": "MLflow 追蹤", "sub": "參數・指標・產物", "tone": "store" },
+    { "id": "eval", "x": 605, "y": 40, "w": 175, "h": 66, "label": "評測", "sub": "模型・RAG・OCR・提示詞" },
+    { "id": "release", "x": 800, "y": 40, "w": 175, "h": 66, "label": "放行審核", "sub": "附評測證據", "tone": "human" },
+    { "id": "schedule", "x": 20, "y": 170, "w": 175, "h": 66, "label": "排程自動化", "sub": "Cron 定期執行", "tone": "ext" },
+    { "id": "optuna", "x": 215, "y": 170, "w": 175, "h": 66, "label": "超參數最佳化", "sub": "Optuna 自動試驗" },
+    { "id": "lineage", "x": 410, "y": 170, "w": 175, "h": 66, "label": "版本譜系", "sub": "追溯衍生關係" },
+    { "id": "compare", "x": 605, "y": 170, "w": 175, "h": 66, "label": "評測比較", "sub": "相同條件並排" },
+    { "id": "registry", "x": 800, "y": 170, "w": 175, "h": 66, "label": "模型登錄", "sub": "核准後上線", "tone": "model" }
+  ],
+  "edges": [
+    { "from": "dataset", "to": "train" },
+    { "from": "train", "to": "track" },
+    { "from": "track", "to": "eval" },
+    { "from": "eval", "to": "release" },
+    { "from": "release", "to": "registry" },
+    { "from": "schedule", "to": "optuna", "dashed": true },
+    { "from": "optuna", "to": "train", "dashed": true, "label": "產生試驗" },
+    { "from": "track", "to": "lineage", "dashed": true, "label": "記錄譜系" },
+    { "from": "eval", "to": "compare", "dashed": true, "label": "並排比較" }
+  ]
+}
+            </script>
+            <figcaption>模型從資料集登錄開始，經微調訓練、MLflow 追蹤與評測，附上評測證據通過審核後才登錄上線。Optuna 與排程負責自動產生、定期觸發訓練。</figcaption>
+          </figure>
+          <div class="notes">
+            <div><h3>版本可追溯</h3><p>每次微調的基礎模型、資料集版本、訓練參數與產出版本串成譜系，任何一個模型都能回頭查到它是怎麼來的。</p></div>
+            <div><h3>評測可比較</h3><p>四類評測的指標自動寫入 MLflow，不同版本在同一套評測條件下並排比較，差異一目了然。</p></div>
+            <div><h3>放行有證據</h3><p>模型登錄時附上評測結果作為放行證據，經審核核准後才能上線，避免憑感覺換版本。</p></div>
+            <div><h3>訓練自動化</h3><p>Optuna 依搜尋空間自動產生多組試驗；Cron 排程定期執行評測與微調，減少人工反覆操作。</p></div>
+          </div>
+        </section>
+
+        <section class="panel" id="mlops-flow" role="tabpanel" aria-labelledby="tab-mlops-flow" tabindex="0">
+          <h2 class="panel-title">操作流程</h2>
+          <p class="panel-lead">影片依模型生命週期的順序操作一遍，點時間可以直接跳到 YouTube 對應段落。</p>
+          <ol class="steps">
+            <li><a href="https://youtu.be/8HjWjZNORis?t=0" target="_blank" rel="noopener"><time>00:00</time>登入與平台總覽</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=19" target="_blank" rel="noopener"><time>00:19</time>資料集登錄</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=57" target="_blank" rel="noopener"><time>00:57</time>提示詞治理</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=81" target="_blank" rel="noopener"><time>01:21</time>知識庫與模型登錄</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=104" target="_blank" rel="noopener"><time>01:44</time>微調訓練（LoRA）</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=153" target="_blank" rel="noopener"><time>02:33</time>模型版本譜系與實驗追蹤</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=174" target="_blank" rel="noopener"><time>02:54</time>評測套件與 RAG／OCR 輸出</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=199" target="_blank" rel="noopener"><time>03:19</time>評測工作</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=218" target="_blank" rel="noopener"><time>03:38</time>評測比較</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=231" target="_blank" rel="noopener"><time>03:51</time>發佈證據與審核</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=247" target="_blank" rel="noopener"><time>04:07</time>超參數最佳化（Optuna）</a></li>
+            <li><a href="https://youtu.be/8HjWjZNORis?t=299" target="_blank" rel="noopener"><time>04:59</time>排程自動化</a></li>
+          </ol>
+        </section>
+
+        <section class="panel" id="mlops-role" role="tabpanel" aria-labelledby="tab-mlops-role" tabindex="0">
+          <h2 class="panel-title">技術與分工</h2>
+          <div class="role">
+            <div>
+              <h3>我負責的部分</h3>
+              <ul class="bullets">
+                <li><b>模型版本可追溯：</b>記錄每次微調使用的基礎模型、訓練參數與產生的新版本，串成版本之間的衍生關係。</li>
+                <li><b>實驗與評估追蹤：</b>整合 MLflow 的實驗追蹤與模型評估，訓練參數與評估指標自動記錄，並能在相同條件下比較不同版本。</li>
+                <li><b>超參數優化與排程：</b>學習率、Batch Size 等超參數不再手動逐一修改重跑，由平台依設定自動排程並執行多組訓練任務。</li>
+                <li><b>API 文件與 LLM 工作流程：</b>計畫初期整理平台 API 文件，釐清各模組的介面與串接方式，並以 LangFlow 建立大型語言模型工作流程。</li>
+              </ul>
+            </div>
+            <dl class="stack">
+              <div><dt>前端</dt><dd>React、TypeScript</dd></div>
+              <div><dt>後端</dt><dd>FastAPI、PostgreSQL</dd></div>
+              <div><dt>追蹤</dt><dd>MLflow：實驗、指標、模型版本</dd></div>
+              <div><dt>訓練</dt><dd>LoRA 微調、Optuna 超參數搜尋、Cron 排程</dd></div>
+              <div><dt>評測</dt><dd>模型、RAG、OCR、提示詞四類評測</dd></div>
+              <div><dt>工作流程</dt><dd>LangFlow</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 專案三：CatalyFlow -->
+    <article class="view project" data-route="projects/catalyflow" data-title="CatalyFlow" aria-labelledby="cf-title">
+      <nav class="project-bar" aria-label="專案切換">
+        <a class="back" href="#/">全部專案</a>
+        <span class="project-switch">
+          <a href="#/projects/mlops" aria-label="上一個專案：MLOps 模型整合治理平台">‹ MLOps 平台</a>
+          <a href="#/projects/blue-team" aria-label="下一個專案：LLM 藍隊防禦閘道">藍隊防禦 ›</a>
+        </span>
+      </nav>
+      <header class="project-head">
+        <p class="project-kind">個人作品｜獨立開發｜2026.12</p>
+        <h1 id="cf-title" data-focus tabindex="-1">CatalyFlow</h1>
+        <p class="project-tagline">在本機用積木拼出多 Agent 流程的平台：Agent 可以把其他 Agent 當成工具分工合作，模型全部走本機 Ollama，不需要任何雲端 API 金鑰。</p>
+      </header>
+
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="CatalyFlow">
+          <button type="button" role="tab" id="tab-cf-overview" aria-controls="cf-overview" aria-selected="true">概覽</button>
+          <button type="button" role="tab" id="tab-cf-arch" aria-controls="cf-arch" aria-selected="false">系統架構</button>
+          <button type="button" role="tab" id="tab-cf-results" aria-controls="cf-results" aria-selected="false">實測結果</button>
+          <button type="button" role="tab" id="tab-cf-role" aria-controls="cf-role" aria-selected="false">技術與分工</button>
+        </div>
+
+        <section class="panel" id="cf-overview" role="tabpanel" aria-labelledby="tab-cf-overview" tabindex="0">
+          <h2 class="panel-title">概覽</h2>
+          <div class="overview">
+            <figure class="video">
+              <a class="video-link" href="https://www.youtube.com/watch?v=lKFSJK-Awcs" target="_blank" rel="noopener" data-youtube-id="lKFSJK-Awcs" data-title="CatalyFlow 本機多 Agent 流程平台操作展示">
+                <img src="https://i.ytimg.com/vi/lKFSJK-Awcs/maxresdefault.jpg" alt="CatalyFlow 本機多 Agent 流程平台操作展示影片" width="1280" height="720" loading="lazy">
+                <span class="video-play" aria-hidden="true"></span>
+                <span class="visually-hidden">播放影片</span>
+              </a>
+              <figcaption>操作展示（2 分 26 秒）</figcaption>
+            </figure>
+            <div class="brief">
+              <h3>要解決的問題</h3>
+              <p>Agent 框架要寫程式才能讓多個 Agent 分工；流程平台、模型與資料庫要分開安裝；AI 結果只能全自動或全人工；改了提示詞，也不知道變好還是變壞。</p>
+              <h3>做法</h3>
+              <p>十種積木在畫布上拼流程，把一個 Agent 接到另一個 Agent 的工具口就是分工。<code>./catalyflow up</code> 一行指令完成部署；評審模型替輸出打信心分數，低於門檻才送人審；新版本必須在同一份測試集上不退步才能上線。</p>
+              <ul class="kpis">
+                <li><b>57 秒</b><span>從乾淨環境到第一次執行完成</span></li>
+                <li><b>38／40</b><span>份文件自動完成，只有 2 份送人審</span></li>
+                <li><b>92.5% → 100%</b><span>改進提示詞後的分類正確率，退步 0 筆</span></li>
+              </ul>
+              <p class="links muted">原始碼目前未公開。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="cf-arch" role="tabpanel" aria-labelledby="tab-cf-arch" tabindex="0">
+          <h2 class="panel-title">系統架構</h2>
+          <figure class="arch">
+            <script type="application/json" class="diagram-data">
+{
+  "title": "CatalyFlow 架構：主控台經 API 閘道送入任務佇列，Worker 逐段執行並呼叫本機 Ollama",
+  "w": 1000, "h": 260,
+  "nodes": [
+    { "id": "console", "x": 20, "y": 40, "w": 175, "h": 66, "label": "主控台", "sub": "React Flow 畫布", "tone": "ext" },
+    { "id": "api", "x": 215, "y": 40, "w": 175, "h": 66, "label": "API 閘道", "sub": "FastAPI・Webhook・排程" },
+    { "id": "queue", "x": 410, "y": 40, "w": 175, "h": 66, "label": "任務佇列", "sub": "Redis・arq", "tone": "store" },
+    { "id": "worker", "x": 605, "y": 40, "w": 175, "h": 66, "label": "Worker", "sub": "自己的執行引擎" },
+    { "id": "ollama", "x": 800, "y": 40, "w": 175, "h": 66, "label": "本機模型", "sub": "Ollama・breeze2・qwen3", "tone": "model" },
+    { "id": "sse", "x": 20, "y": 170, "w": 175, "h": 66, "label": "即時進度", "sub": "SSE 推回主控台" },
+    { "id": "db", "x": 215, "y": 170, "w": 175, "h": 66, "label": "PostgreSQL", "sub": "pgvector・遮罩後內容", "tone": "store" },
+    { "id": "review", "x": 410, "y": 170, "w": 175, "h": 66, "label": "人工審核", "sub": "低信心才送審", "tone": "human" },
+    { "id": "guard", "x": 605, "y": 170, "w": 175, "h": 66, "label": "安全閘道", "sub": "注入檢查・個資遮罩" },
+    { "id": "agents", "x": 800, "y": 170, "w": 175, "h": 66, "label": "多 Agent 協作", "sub": "主管把下屬當工具" }
+  ],
+  "edges": [
+    { "from": "console", "to": "api" },
+    { "from": "api", "to": "queue" },
+    { "from": "queue", "to": "worker" },
+    { "from": "worker", "to": "ollama" },
+    { "from": "worker", "to": "guard", "dashed": true, "label": "每段開始前" },
+    { "from": "guard", "to": "review", "dashed": true },
+    { "from": "ollama", "to": "agents", "dashed": true, "label": "工具呼叫" },
+    { "from": "api", "to": "db", "dashed": true, "label": "遮罩後保存" },
+    { "from": "sse", "to": "console", "dashed": true, "label": "步驟事件" }
+  ]
+}
+            </script>
+            <figcaption>手動執行、Webhook 與排程都從 API 閘道進入任務佇列，Worker 逐段執行流程並呼叫本機 Ollama。每段開始前先過安全閘道，信心不足時暫停送人工審核，步驟狀態即時推回主控台。</figcaption>
+          </figure>
+          <div class="notes">
+            <div><h3>自己的執行引擎</h3><p>Worker 依段落照連線順序執行積木；Agent 積木是對 Ollama <code>/api/chat</code> 的工具呼叫循環，一次最多 8 次，不依賴外部 Agent 框架。</p></div>
+            <div><h3>多 Agent 協作</h3><p>把一個 Agent 接到另一個 Agent 的工具口，它就成為下屬。每次交辦的任務、結果與耗時都記在執行紀錄，畫布上看得到每位下屬被找了幾次。</p></div>
+            <div><h3>統一的安全閘道</h3><p>手動、Webhook、排程的輸入與文件解析後的內容，統一做提示注入檢查；保存與顯示的內容一律遮罩個資，原文只暫存在 Redis 並設到期時間。</p></div>
+            <div><h3>版本與排程</h3><p>每次儲存產生新版本，執行綁定開始時的版本。排程失敗依 30、60、120 秒退避重試，全部失敗時發出通知並寫入審計紀錄。</p></div>
+          </div>
+        </section>
+
+        <section class="panel" id="cf-results" role="tabpanel" aria-labelledby="tab-cf-results" tabindex="0">
+          <h2 class="panel-title">實測結果</h2>
+          <div class="results">
+            <div class="table-block">
+              <h3>人工審核：40 份示範文件</h3>
+              <p class="table-note">公文、合約、報告、其他各 10 份，信心門檻 70；整批 9 分 28 秒跑完。</p>
+              <table>
+                <thead><tr><th scope="col">結果</th><th scope="col">份數</th><th scope="col">說明</th></tr></thead>
+                <tbody>
+                  <tr class="is-chosen"><th scope="row">自動完成</th><td>38</td><td>每份平均 27 秒，含解析、分類、摘要與信心評分</td></tr>
+                  <tr><th scope="row">送人工審核</th><td>2</td><td>都是報告類文件</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-block">
+              <h3>版本比較：改進分類指示</h3>
+              <p class="table-note">同一份 40 筆測試集，比較「文件類別」輸出。</p>
+              <table>
+                <thead><tr><th scope="col">版本</th><th scope="col">正確率</th><th scope="col">每筆耗時</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">v1（範本）</th><td>37／40（92.5%）</td><td>20.6 秒</td></tr>
+                  <tr class="is-chosen"><th scope="row">v2</th><td>40／40（100%）</td><td>20.6 秒</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-block table-block--wide">
+              <h3>提示注入檢查方式比較</h3>
+              <p class="table-note">自行撰寫的 60 則注入與 60 則正常內容，中英各半；保留組在提示詞定案後才撰寫。</p>
+              <table>
+                <thead><tr><th scope="col">方式</th><th scope="col">調整組召回率</th><th scope="col">調整組誤擋</th><th scope="col">保留組召回率</th><th scope="col">保留組誤擋</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">llama-guard3:1b</th><td>15／40</td><td>4／40</td><td>9／20</td><td>3／20</td></tr>
+                  <tr><th scope="row">12 條正規表示式</th><td>26／40</td><td>1／40</td><td>2／20</td><td>0／20</td></tr>
+                  <tr class="is-chosen"><th scope="row">qwen3:4b 分類提示詞（採用）</th><td>40／40</td><td>0／40</td><td>20／20</td><td>0／20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="facts">
+              <li><b>排程重試</b>模擬 Ollama 斷線：第 2 次重試時恢復連線即成功；持續斷線則在第 3 次重試失敗後發出通知。</li>
+              <li><b>目前限制</b>研究助理範本的評分模型看不到下屬查到的資料，5 題中有 4 題送審，是下一步要改進的地方。100% 的數字只代表這組樣本，不代表能擋下所有攻擊。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" id="cf-role" role="tabpanel" aria-labelledby="tab-cf-role" tabindex="0">
+          <h2 class="panel-title">技術與分工</h2>
+          <div class="role">
+            <div>
+              <h3>獨立完成</h3>
+              <p>從需求規劃、執行引擎、API、主控台到一鍵部署腳本，皆由我一人開發，分三個階段交付：先打通積木與部署，再加入人工審核、排程與版本比較，最後換成自己的執行引擎並支援多 Agent 協作。</p>
+              <h3>十種積木</h3>
+              <ul class="chips">
+                <li>輸入</li><li>文件解析</li><li>Agent</li><li>工具</li><li>知識庫</li><li>條件分支</li><li>輸出</li><li>人工審核</li><li>安全檢查</li><li>排程觸發</li>
+              </ul>
+            </div>
+            <dl class="stack">
+              <div><dt>前端</dt><dd>React、React Flow</dd></div>
+              <div><dt>後端</dt><dd>FastAPI、Redis、arq</dd></div>
+              <div><dt>資料</dt><dd>PostgreSQL + pgvector</dd></div>
+              <div><dt>模型</dt><dd>Ollama：breeze2 8B、qwen3 4B、bge-m3</dd></div>
+              <div><dt>文件</dt><dd>docling（含 OCR）</dd></div>
+              <div><dt>部署</dt><dd>Docker Compose、一鍵指令 <code>./catalyflow up</code></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 關於我：經歷、技能、學歷 -->
+    <section class="view about" data-route="about" data-title="關於我" aria-labelledby="about-title">
+      <header class="about-head">
+        <h1 id="about-title" data-focus tabindex="-1">關於我</h1>
+        <p>國立臺中科技大學資訊工程學系四年級，關注 LLM 地端部署、安全防護與 MLOps。</p>
+      </header>
+      <div class="about-grid">
+        <section class="about-col" aria-labelledby="about-exp">
+          <h2 id="about-exp">經歷</h2>
+          <ol class="timeline">
+            <li>
+              <h3>LLM 藍隊防禦專題</h3>
+              <p class="meta">組長（三人團隊）｜2025.09 – 2026.11</p>
+              <p>帶領團隊完成可離線部署的 LLM 防護閘道，自訓練中文注入分類器攔截 97% 攻擊。</p>
+            </li>
+            <li>
+              <h3>產學合作－次世代 DocAI 系統開發</h3>
+              <p class="meta">模型運維組｜2026.04 – 2026.11</p>
+              <p>開發 MLOps 模型整合治理平台，讓模型版本可追溯、評測結果可在相同條件下比較。</p>
+            </li>
+            <li>
+              <h3>國樂社</h3>
+              <p class="meta">團長兼學生指揮</p>
+              <p>負責樂曲詮釋、練習安排與公演籌劃；各聲部意見不同時居中協調，整合成全團一致的方向。</p>
+            </li>
+          </ol>
+          <h3 class="minor">其他學習</h3>
+          <ul class="plain">
+            <li>AI／LLM 技術工作坊（2026.02）：vLLM、LangChain、LangGraph、RAG，以及 Docling 與 OCR 文件處理。</li>
+            <li>深度學習課程：以 PyTorch、TensorFlow、Keras 實作 CNN 影像分類。</li>
+          </ul>
+        </section>
+
+        <section class="about-col" aria-labelledby="about-skills">
+          <h2 id="about-skills">技能</h2>
+          <dl class="skills">
+            <div><dt>LLM 應用</dt><dd>Ollama、vLLM、LangChain、LangGraph、LangFlow、RAG</dd></div>
+            <div><dt>LLM 安全</dt><dd>Presidio、mmBERT、LLM Guard</dd></div>
+            <div><dt>MLOps</dt><dd>MLflow、模型微調、超參數優化與排程</dd></div>
+            <div><dt>文件智能</dt><dd>IDP、Docling、OCR</dd></div>
+            <div><dt>深度學習</dt><dd>Python、PyTorch、TensorFlow、Keras</dd></div>
+            <div><dt>開發與部署</dt><dd>FastAPI、React、PostgreSQL、Docker、Linux、Git</dd></div>
+          </dl>
+        </section>
+
+        <section class="about-col" aria-labelledby="about-edu">
+          <h2 id="about-edu">學歷</h2>
+          <div class="edu">
+            <h3>國立臺中科技大學 資訊工程學系</h3>
+            <p class="meta">2023.09 – 至今｜四年級在讀</p>
+            <p class="edu-rank"><b>前 3%</b>歷年平均 90.58，全系 99 人中排名第 3</p>
             <dl class="scores">
+              <div><dt>演算法</dt><dd>100</dd></div>
               <div><dt>微積分</dt><dd>100</dd></div>
               <div><dt>工程數學</dt><dd>99</dd></div>
               <div><dt>離散數學</dt><dd>99</dd></div>
               <div><dt>機率與統計</dt><dd>93</dd></div>
+              <div><dt>深度學習</dt><dd>92</dd></div>
               <div><dt>線性代數</dt><dd>88</dd></div>
             </dl>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <ul class="footer-links">
       <li><a href="mailto:yuanchung0439@gmail.com">yuanchung0439@gmail.com</a></li>
       <li><a href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">github.com/yuanchung-0439</a></li>

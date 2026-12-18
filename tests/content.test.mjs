@@ -4,34 +4,58 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('區塊依「首頁 → 代表專案 → 經歷 → 競賽與證照 → 技能 → 學歷 → 聯絡」排列', () => {
-  const order = ['hero', 'projects', 'experience', 'skills', 'education', 'contact'];
-  const positions = order.map((id) => html.indexOf(`id="${id}"`));
-  positions.forEach((pos, i) => assert.ok(pos >= 0, `缺少 #${order[i]}`));
-  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+function view(route) {
+  const start = html.indexOf(`data-route="${route}"`);
+  assert.ok(start >= 0, `缺少畫面 ${route || '首頁'}`);
+  const next = html.indexOf('data-route="', start + 1);
+  return html.slice(start, next < 0 ? html.indexOf('</main>') : next);
+}
+
+const PROJECTS = ['blue-team', 'mlops', 'catalyflow'];
+
+test('畫面依「首頁 → 三個專案 → 關於我」排列，沒有 JS 時依序顯示', () => {
+  const routes = [...html.matchAll(/data-route="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(routes, ['', ...PROJECTS.map((p) => `projects/${p}`), 'about']);
+  assert.doesNotMatch(html, /data-route="[^"]*"[^>]*\shidden/, '畫面不應寫死 hidden');
 });
 
-test('導覽列順序與區塊一致', () => {
-  const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
-  const hrefs = [...nav.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ['hero', 'projects', 'experience', 'skills', 'education', 'contact']);
+test('首頁只放姓名、一句定位與三張專案卡片', () => {
+  const home = view('');
+  const cards = [...home.matchAll(/<a class="card" href="#\/projects\/([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(cards, PROJECTS);
+  assert.ok(!home.includes('class="overview"'), '首頁不再放重點總覽方塊');
 });
 
-test('所有頁內連結都指向存在的區塊', () => {
+test('每個專案頁都有返回、上一個／下一個與四個分頁', () => {
+  PROJECTS.forEach((p, i) => {
+    const page = view(`projects/${p}`);
+    const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
+    const next = PROJECTS[(i + 1) % PROJECTS.length];
+    assert.ok(page.includes('class="back" href="#/"'), `${p} 缺少返回`);
+    const sw = page.slice(page.indexOf('class="project-switch"'), page.indexOf('</nav>'));
+    assert.deepEqual([...sw.matchAll(/href="#\/projects\/([\w-]+)"/g)].map((m) => m[1]), [prev, next], `${p} 的上一個／下一個錯了`);
+    assert.equal((page.match(/role="tab"/g) ?? []).length, 4, `${p} 應有四個分頁`);
+    assert.equal((page.match(/class="diagram-data"/g) ?? []).length, 1, `${p} 應有一張架構圖`);
+  });
+});
+
+test('所有 #/ 連結都指向存在的畫面', () => {
+  const routes = new Set([...html.matchAll(/data-route="([^"]*)"/g)].map((m) => m[1]));
+  for (const [, route] of html.matchAll(/href="#\/([\w/-]*)"/g)) {
+    assert.ok(routes.has(route), `#/${route} 不存在`);
+  }
+});
+
+test('頁內錨點都指向存在的元素', () => {
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) {
     assert.ok(html.includes(`id="${id}"`), `#${id} 不存在`);
   }
 });
 
-test('包含姓名與學校', () => {
-  for (const text of ['鍾鎮遠', 'CHUNG ZHEN YUAN', '國立臺中科技大學']) {
+test('包含姓名、學校與聯絡方式', () => {
+  for (const text of ['鍾鎮遠', 'CHUNG ZHEN YUAN', '國立臺中科技大學', 'mailto:yuanchung0439@gmail.com', 'https://github.com/yuanchung-0439']) {
     assert.ok(html.includes(text), `缺少「${text}」`);
   }
-});
-
-test('包含聯絡方式', () => {
-  assert.ok(html.includes('mailto:yuanchung0439@gmail.com'));
-  assert.ok(html.includes('https://github.com/yuanchung-0439'));
 });
 
 test('不公開電話號碼', () => {
@@ -39,8 +63,33 @@ test('不公開電話號碼', () => {
 });
 
 test('包含關鍵成果數字', () => {
-  for (const text of ['90.58', '前 3%', '31 → 2', '2／78', '131／135', '2.4% → 0%', '100%']) {
-    assert.ok(html.includes(text), `缺少「${text}」`);
+  const checks = {
+    'projects/blue-team': ['131／135', '31 → 2', '2／78', '2.4% → 0%', '100%'],
+    'projects/catalyflow': ['57 秒', '38／40', '92.5% → 100%'],
+    about: ['90.58', '前 3%'],
+  };
+  for (const [route, texts] of Object.entries(checks)) {
+    for (const text of texts) assert.ok(view(route).includes(text), `${route} 缺少「${text}」`);
+  }
+});
+
+test('舊版評測數字已全部換掉', () => {
+  for (const old of ['85 → 2', '2／218', '51／53', '47／47']) {
+    assert.ok(!html.includes(old), `仍留有舊數字「${old}」`);
+  }
+});
+
+test('只有公開的 repo 放原始碼連結', () => {
+  assert.match(view('projects/blue-team'), /href="https:\/\/github\.com\/yuanchung-0439\/LLM-Blue-Team-Defense"/);
+  for (const p of ['mlops', 'catalyflow']) {
+    assert.doesNotMatch(view(`projects/${p}`), /github\.com\/yuanchung-0439\/\w/, `${p} 是私人 repo，不應放連結`);
+  }
+});
+
+test('關於我包含經歷、其他學習、技能與學歷', () => {
+  const about = view('about');
+  for (const text of ['LLM 藍隊防禦專題', 'DocAI', '國樂社', '其他學習', 'Docling', 'OCR', 'CNN', '技能', '學歷']) {
+    assert.ok(about.includes(text), `關於我缺少「${text}」`);
   }
 });
 
@@ -48,87 +97,14 @@ test('頁面語言為繁體中文', () => {
   assert.ok(html.includes('lang="zh-Hant-TW"'));
 });
 
-test('進場動畫的隱藏狀態只在 JS 啟用時生效', () => {
-  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)];
-  const hiding = rules.filter(([, sel, body]) => sel.includes('.reveal') && /opacity:\s*0(?![.\d])/.test(body));
-  assert.ok(hiding.length > 0, '找不到 .reveal 的隱藏規則');
-  for (const [, sel] of hiding) {
-    for (const s of sel.split(',')) {
-      assert.match(s.trim(), /^\.js\b/, `「${s.trim()}」沒有限定在 .js 底下`);
-    }
-  }
-});
-
-function section(id) {
-  const start = html.indexOf(`<section id="${id}"`);
-  return html.slice(start, html.indexOf('</section>', start));
-}
-
-test('經歷只列角色、期間與一句成果，細節集中在代表專案', () => {
-  const exp = section('experience');
-  const items = exp.match(/class="timeline-item/g) ?? [];
-  assert.equal(items.length, 3);
-  for (const name of ['LLM 藍隊防禦專題', 'DocAI', '國樂社']) assert.ok(exp.includes(name), `經歷缺少「${name}」`);
-  const timeline = exp.slice(exp.indexOf('<ol class="timeline"'), exp.indexOf('</ol>'));
-  assert.ok(!timeline.includes('class="bullets"'), '經歷不應再有條列細節');
-  assert.ok(!timeline.includes('class="tags"'), '技術標籤應放在代表專案');
-});
-
-test('工作坊與課堂實作收在「其他學習經歷」', () => {
-  const exp = section('experience');
-  const other = exp.slice(exp.indexOf('其他學習經歷'));
-  assert.ok(exp.includes('其他學習經歷'));
-  for (const text of ['AI／LLM 技術工作坊', 'CNN', 'Docling', 'OCR', 'IDP']) {
-    assert.ok(other.includes(text), `其他學習經歷缺少「${text}」`);
-  }
-});
-
-test('藍隊防禦專案保留使用技術', () => {
-  const projects = section('projects');
-  const blue = projects.slice(0, projects.indexOf('MLOps 模型整合治理平台'));
-  for (const tech of ['React', 'FastAPI', 'PostgreSQL', 'Presidio', 'mmBERT', 'Ollama', 'Docker']) {
-    assert.ok(blue.includes(`<li>${tech}</li>`), `藍隊防禦專案缺少技術「${tech}」`);
-  }
-});
-
-// 競賽與證照區塊有正式資料後才會放回頁面
-const hasAwards = html.includes('id="awards"');
-
-test('競賽：每筆都有名稱、日期與名次', { skip: !hasAwards && '競賽與證照區塊目前未公開' }, () => {
-  const awards = section('awards');
-  const items = [...awards.matchAll(/<li class="competition"[\s\S]*?<\/li>\n/g)].map((m) => m[0]);
-  assert.ok(items.length > 0, '沒有競賽資料');
-  for (const item of items) {
-    assert.match(item, /class="competition-name"/);
-    assert.match(item, /<time datetime="\d{4}-\d{2}">\d{4}\.\d{2}<\/time>/);
-    assert.match(item, /class="competition-award"/);
-  }
-});
-
-test('證照：每筆都有名稱、發證單位與日期', { skip: !hasAwards && '競賽與證照區塊目前未公開' }, () => {
-  const awards = section('awards');
-  const items = [...awards.matchAll(/<li class="cert"[\s\S]*?<\/li>\n/g)].map((m) => m[0]);
-  assert.ok(items.length > 0, '沒有證照資料');
-  for (const item of items) {
-    assert.match(item, /class="cert-name"/);
-    assert.match(item, /class="[^"]*\bcert-issuer\b/);
-    assert.match(item, /<time datetime="\d{4}-\d{2}">\d{4}\.\d{2}<\/time>/);
-  }
-});
-
 test('公開的頁面不含範例資料', () => {
-  const samples = (html.match(/data-sample/g) ?? []).length;
-  assert.equal(samples, 0, `尚有 ${samples} 筆範例資料`);
+  assert.equal((html.match(/data-sample/g) ?? []).length, 0);
 });
 
-test('藍隊防禦專案連到公開的 GitHub 原始碼', () => {
-  const blue = html.slice(html.indexOf('id="project-blue"'), html.indexOf('id="project-mlops"'));
-  assert.match(blue, /href="https:\/\/github\.com\/yuanchung-0439\/LLM-Blue-Team-Defense"/);
-});
-
-test('舊版評測數字已全部換掉', () => {
-  for (const old of ['85 → 2', '2／218', '51／53', '47／47']) {
-    assert.ok(!html.includes(old), `仍留有舊數字「${old}」`);
+test('畫面隱藏只在 JS 啟用時生效', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const hiding = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(([, sel, body]) => sel.includes('.view') && /display:\s*none/.test(body));
+  for (const [, sel] of hiding) {
+    for (const s of sel.split(',')) assert.match(s.trim(), /^(\.js\b|@media print)/, `「${s.trim()}」沒有限定在 .js 底下`);
   }
 });
