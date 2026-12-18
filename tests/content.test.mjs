@@ -13,17 +13,26 @@ function view(route) {
 
 const PROJECTS = ['blue-team', 'mlops', 'catalyflow'];
 
-test('畫面依「首頁 → 三個專案 → 關於我」排列，沒有 JS 時依序顯示', () => {
+test('畫面依「首頁 → 三個專案」排列，沒有 JS 時依序顯示', () => {
   const routes = [...html.matchAll(/data-route="([^"]*)"/g)].map((m) => m[1]);
-  assert.deepEqual(routes, ['', ...PROJECTS.map((p) => `projects/${p}`), 'about']);
+  assert.deepEqual(routes, ['', ...PROJECTS.map((p) => `projects/${p}`)]);
   assert.doesNotMatch(html, /data-route="[^"]*"[^>]*\shidden/, '畫面不應寫死 hidden');
 });
 
-test('首頁只放姓名、一句定位與三張專案卡片', () => {
+test('首頁依「個人介紹 → 專案卡片 → 關於我」排列', () => {
   const home = view('');
   const cards = [...home.matchAll(/<a class="card" href="#\/projects\/([\w-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(cards, PROJECTS);
+  const order = ['id="home-title"', 'id="projects"', 'id="about"'].map((t) => home.indexOf(t));
+  order.forEach((pos) => assert.ok(pos >= 0));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(!home.includes('class="overview"'), '首頁不再放重點總覽方塊');
+});
+
+test('導覽列的專案與關於我連到首頁上的區塊', () => {
+  const nav = html.slice(html.indexOf('<nav class="site-nav"'), html.indexOf('</nav>'));
+  const hrefs = [...nav.matchAll(/href="(#[^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs, ['#projects', '#about']);
 });
 
 test('每個專案頁都有返回、上一個／下一個與四個分頁', () => {
@@ -65,8 +74,8 @@ test('不公開電話號碼', () => {
 test('包含關鍵成果數字', () => {
   const checks = {
     'projects/blue-team': ['131／135', '31 → 2', '2／78', '2.4% → 0%', '100%'],
-    'projects/catalyflow': ['57 秒', '38／40', '92.5% → 100%'],
-    about: ['90.58', '前 3%'],
+    'projects/catalyflow': ['57 秒', '38／40', '92.5%', '100%'],
+    '': ['90.58', '前 3%'],
   };
   for (const [route, texts] of Object.entries(checks)) {
     for (const text of texts) assert.ok(view(route).includes(text), `${route} 缺少「${text}」`);
@@ -92,7 +101,8 @@ test('MLOps 列出實際的訓練方法，且沒有用到 LangFlow', () => {
 });
 
 test('關於我包含經歷、其他學習、技能與學歷', () => {
-  const about = view('about');
+  const home = view('');
+  const about = home.slice(home.indexOf('id="about"'));
   for (const text of ['LLM 藍隊防禦專題', 'DocAI', '國樂社', '其他學習', 'Docling', 'OCR', 'CNN', '技能', '學歷']) {
     assert.ok(about.includes(text), `關於我缺少「${text}」`);
   }
@@ -115,8 +125,14 @@ test('畫面隱藏只在 JS 啟用時生效', () => {
 });
 
 test('藍隊防禦的內容不使用「閘道」一詞', () => {
-  const blue = view('projects/blue-team') + view('') + view('about');
+  const blue = view('projects/blue-team') + view('');
   const lines = blue.split('\n').filter((l) => l.includes('閘道') && !l.includes('CatalyFlow'));
   assert.deepEqual(lines, []);
   assert.ok(!html.includes('藍隊防禦閘道'));
+});
+
+test('數字卡的數字夠短，不會撐開版面', () => {
+  for (const [, value] of html.matchAll(/<ul class="kpis">[\s\S]*?<\/ul>/g).map((m) => [m, m[0]]).flatMap(([, ul]) => [...ul.matchAll(/<b>([^<]+)<\/b>/g)])) {
+    assert.ok(value.length <= 10, `「${value}」太長`);
+  }
 });
