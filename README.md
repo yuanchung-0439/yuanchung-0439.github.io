@@ -6,7 +6,8 @@
 
 <p><b>LLM 系統工程｜地端部署、安全防護與 MLOps</b></p>
 
-<p>國立臺中科技大學資訊工程學系四年級在讀。<br>曾任 LLM 藍隊防禦專題組長，並於產學合作計畫中開發 MLOps 模型治理平台。<br>熟悉 Python、LangChain、Ollama 與 Docker。</p>
+<p>國立臺中科技大學資訊工程學系四年級在讀。<br>曾任 LLM 藍隊防禦專題組長，並於產學合作計畫中開發 MLOps 模型治理平台。</p>
+<p><code>Python</code> <code>PyTorch</code> <code>LangChain</code> <code>Ollama</code> <code>vLLM</code> <code>MLOps</code> <code>Docker</code></p>
 
 <p>
   <a href="https://yuanchung-0439.github.io"><b>個人網站</b></a>
