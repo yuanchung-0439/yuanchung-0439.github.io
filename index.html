@@ -11,14 +11,14 @@
   <meta property="og:description" content="LLM 地端部署、安全防護與 MLOps：三個作品的操作影片、系統架構與評測結果。">
   <meta property="og:url" content="https://yuanchung-0439.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='32' r='9' fill='%235eead4'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23a78bfa'/%3E%3Cpath d='M20 32h24' stroke='%23e2e8f0' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=afd26a8d">
+  <link rel="stylesheet" href="css/style.css?v=fa0f7267">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="module" src="js/main.js?v=bf21f565"></script>
+  <script type="module" src="js/main.js?v=774cb8cb"></script>
 </head>
 <body>
   <canvas id="quantum-field" aria-hidden="true"></canvas>
 
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#projects">跳到主要內容</a>
 
   <header class="site-header">
     <a class="brand" href="#/" aria-label="回到首頁">
@@ -26,8 +26,8 @@
       <span class="brand-text">ZY</span>
     </a>
     <nav class="site-nav" aria-label="主要導覽">
-      <a href="#/">專案</a>
-      <a href="#/about">關於我</a>
+      <a href="#projects">專案</a>
+      <a href="#about">關於我</a>
       <a href="mailto:yuanchung0439@gmail.com">Email</a>
       <a href="https://github.com/yuanchung-0439" target="_blank" rel="noopener">GitHub</a>
     </nav>
@@ -36,49 +36,115 @@
   <main id="main" tabindex="-1">
     <!-- 首頁：姓名與三個專案入口 -->
     <section class="view home" data-route="" aria-labelledby="home-title">
-      <div class="intro">
-        <p class="intro-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
-        <h1 id="home-title" class="intro-name" data-focus tabindex="-1">鍾鎮遠</h1>
-        <p class="intro-en">CHUNG ZHEN YUAN</p>
-        <p class="intro-role">資訊工程學系四年級｜LLM 系統工程</p>
-        <p class="intro-lead">做能在企業內網跑起來的 LLM 系統：部署、防護、評估與維運。</p>
+      <div class="home-top">
+        <div class="intro">
+          <p class="intro-kicker">|ψ⟩ = α|AI⟩ + β|Systems⟩</p>
+          <h1 id="home-title" class="intro-name" data-focus tabindex="-1">鍾鎮遠</h1>
+          <p class="intro-en">CHUNG ZHEN YUAN</p>
+          <p class="intro-role">資訊工程學系四年級｜LLM 系統工程</p>
+          <p class="intro-lead">做能在企業內網跑起來的 LLM 系統：部署、防護、評估與維運。</p>
+        </div>
+
+        <ul id="projects" class="cards" aria-label="專案">
+          <li>
+            <a class="card" href="#/projects/blue-team">
+              <span class="card-media"><img src="https://i.ytimg.com/vi/NF91fZv9mG4/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+              <span class="card-body">
+                <span class="card-kind">大學專題｜2025.09 – 2026.11</span>
+                <span class="card-title">LLM 藍隊防禦</span>
+                <span class="card-desc">架在應用程式與模型之間的防護層，擋下提示注入與個資外洩。</span>
+                <span class="card-metric"><b>97%</b>中文注入攻擊攔截</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="#/projects/mlops">
+              <span class="card-media"><img src="https://i.ytimg.com/vi/8HjWjZNORis/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+              <span class="card-body">
+                <span class="card-kind">產學合作｜2026.04 – 2026.11</span>
+                <span class="card-title">MLOps 模型整合治理平台</span>
+                <span class="card-desc">資料集、微調、評測、放行與排程串成同一條模型生命週期。</span>
+                <span class="card-metric"><b>4 類</b>評測：模型、RAG、OCR、提示詞</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="#/projects/catalyflow">
+              <span class="card-media"><img src="https://i.ytimg.com/vi/lKFSJK-Awcs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
+              <span class="card-body">
+                <span class="card-kind">個人作品｜2026.12</span>
+                <span class="card-title">CatalyFlow</span>
+                <span class="card-desc">在本機用積木拼出多 Agent 流程，不需要任何雲端 API 金鑰。</span>
+                <span class="card-metric"><b>57 秒</b>從乾淨環境到第一次執行</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
 
-      <ul class="cards" aria-label="專案">
-        <li>
-          <a class="card" href="#/projects/blue-team">
-            <span class="card-media"><img src="https://i.ytimg.com/vi/A80VRGLShFs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
-            <span class="card-body">
-              <span class="card-kind">大學專題｜2025.09 – 2026.11</span>
-              <span class="card-title">LLM 藍隊防禦</span>
-              <span class="card-desc">架在應用程式與模型之間的防護層，擋下提示注入與個資外洩。</span>
-              <span class="card-metric"><b>97%</b>中文注入攻擊攔截</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="#/projects/mlops">
-            <span class="card-media"><img src="https://i.ytimg.com/vi/8HjWjZNORis/maxresdefault.jpg" alt="" width="1280" height="720"></span>
-            <span class="card-body">
-              <span class="card-kind">產學合作｜2026.04 – 2026.11</span>
-              <span class="card-title">MLOps 模型整合治理平台</span>
-              <span class="card-desc">資料集、微調、評測、放行與排程串成同一條模型生命週期。</span>
-              <span class="card-metric"><b>4 類</b>評測：模型、RAG、OCR、提示詞</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="#/projects/catalyflow">
-            <span class="card-media"><img src="https://i.ytimg.com/vi/lKFSJK-Awcs/maxresdefault.jpg" alt="" width="1280" height="720"></span>
-            <span class="card-body">
-              <span class="card-kind">個人作品｜2026.12</span>
-              <span class="card-title">CatalyFlow</span>
-              <span class="card-desc">在本機用積木拼出多 Agent 流程，不需要任何雲端 API 金鑰。</span>
-              <span class="card-metric"><b>57 秒</b>從乾淨環境到第一次執行</span>
-            </span>
-          </a>
-        </li>
-      </ul>
+      <section id="about" class="about" aria-labelledby="about-title">
+        <header class="about-head">
+          <h2 id="about-title">關於我</h2>
+          <p>國立臺中科技大學資訊工程學系四年級，關注 LLM 地端部署、安全防護與 MLOps。</p>
+        </header>
+        <div class="about-grid">
+          <section class="about-col" aria-labelledby="about-exp">
+            <h3 id="about-exp">經歷</h3>
+            <ol class="timeline">
+              <li>
+                <h4>LLM 藍隊防禦專題</h4>
+                <p class="meta">組長（三人團隊）｜2025.09 – 2026.11</p>
+                <p>帶領團隊完成可離線部署的 LLM 防護平台，自訓練中文注入分類器攔截 97% 攻擊。</p>
+              </li>
+              <li>
+                <h4>產學合作－次世代 DocAI 系統開發</h4>
+                <p class="meta">模型運維組｜2026.04 – 2026.11</p>
+                <p>開發 MLOps 模型整合治理平台，讓模型版本可追溯、評測結果可在相同條件下比較。</p>
+              </li>
+              <li>
+                <h4>國樂社</h4>
+                <p class="meta">團長兼學生指揮</p>
+                <p>負責樂曲詮釋、練習安排與公演籌劃；各聲部意見不同時居中協調，整合成全團一致的方向。</p>
+              </li>
+            </ol>
+            <h4 class="minor">其他學習</h4>
+            <ul class="plain">
+              <li>AI／LLM 技術工作坊（2026.02）：vLLM、LangChain、LangGraph、RAG，以及 Docling 與 OCR 文件處理。</li>
+              <li>深度學習課程：以 PyTorch、TensorFlow、Keras 實作 CNN 影像分類。</li>
+            </ul>
+          </section>
+
+          <section class="about-col" aria-labelledby="about-skills">
+            <h3 id="about-skills">技能</h3>
+            <dl class="skills">
+              <div><dt>LLM 應用</dt><dd>Ollama、vLLM、LangChain、LangGraph、LangFlow、RAG</dd></div>
+              <div><dt>LLM 安全</dt><dd>Presidio、mmBERT、LLM Guard</dd></div>
+              <div><dt>MLOps</dt><dd>MLflow、模型微調、超參數優化與排程</dd></div>
+              <div><dt>文件智能</dt><dd>IDP、Docling、OCR</dd></div>
+              <div><dt>深度學習</dt><dd>Python、PyTorch、TensorFlow、Keras</dd></div>
+              <div><dt>開發與部署</dt><dd>FastAPI、React、PostgreSQL、Docker、Linux、Git</dd></div>
+            </dl>
+          </section>
+
+          <section class="about-col" aria-labelledby="about-edu">
+            <h3 id="about-edu">學歷</h3>
+            <div class="edu">
+              <h4>國立臺中科技大學 資訊工程學系</h4>
+              <p class="meta">2023.09 – 至今｜四年級在讀</p>
+              <p class="edu-rank"><b>前 3%</b>歷年平均 90.58，全系 99 人中排名第 3</p>
+              <dl class="scores">
+                <div><dt>演算法</dt><dd>100</dd></div>
+                <div><dt>微積分</dt><dd>100</dd></div>
+                <div><dt>工程數學</dt><dd>99</dd></div>
+                <div><dt>離散數學</dt><dd>99</dd></div>
+                <div><dt>機率與統計</dt><dd>93</dd></div>
+                <div><dt>深度學習</dt><dd>92</dd></div>
+                <div><dt>線性代數</dt><dd>88</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </section>
     </section>
 
     <!-- 專案一：LLM 藍隊防禦 -->
@@ -108,12 +174,12 @@
           <h2 class="panel-title">概覽</h2>
           <div class="overview">
             <figure class="video">
-              <a class="video-link" href="https://www.youtube.com/watch?v=A80VRGLShFs" target="_blank" rel="noopener" data-youtube-id="A80VRGLShFs" data-title="LLM 藍隊防禦平台操作展示">
-                <img src="https://i.ytimg.com/vi/A80VRGLShFs/maxresdefault.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
+              <a class="video-link" href="https://www.youtube.com/watch?v=NF91fZv9mG4" target="_blank" rel="noopener" data-youtube-id="NF91fZv9mG4" data-title="LLM 藍隊防禦平台操作展示">
+                <img src="https://i.ytimg.com/vi/NF91fZv9mG4/maxresdefault.jpg" alt="LLM 藍隊防禦平台操作展示影片" width="1280" height="720" loading="lazy">
                 <span class="video-play" aria-hidden="true"></span>
                 <span class="visually-hidden">播放影片</span>
               </a>
-              <figcaption>平台操作展示（3 分 45 秒）</figcaption>
+              <figcaption>平台操作展示（3 分 41 秒）</figcaption>
             </figure>
             <div class="brief">
               <h3>要解決的問題</h3>
@@ -413,7 +479,7 @@
               <ul class="kpis">
                 <li><b>57 秒</b><span>從乾淨環境到第一次執行完成</span></li>
                 <li><b>38／40</b><span>份文件自動完成，只有 2 份送人審</span></li>
-                <li><b>92.5% → 100%</b><span>改進提示詞後的分類正確率，退步 0 筆</span></li>
+                <li><b>100%</b><span>改進提示詞後的分類正確率（原 92.5%），退步 0 筆</span></li>
               </ul>
               <p class="links"><a href="https://github.com/yuanchung-0439/CatalyFlow" target="_blank" rel="noopener">GitHub 原始碼</a></p>
             </div>
@@ -530,70 +596,6 @@
       </div>
     </article>
 
-    <!-- 關於我：經歷、技能、學歷 -->
-    <section class="view about" data-route="about" data-title="關於我" aria-labelledby="about-title">
-      <header class="about-head">
-        <h1 id="about-title" data-focus tabindex="-1">關於我</h1>
-        <p>國立臺中科技大學資訊工程學系四年級，關注 LLM 地端部署、安全防護與 MLOps。</p>
-      </header>
-      <div class="about-grid">
-        <section class="about-col" aria-labelledby="about-exp">
-          <h2 id="about-exp">經歷</h2>
-          <ol class="timeline">
-            <li>
-              <h3>LLM 藍隊防禦專題</h3>
-              <p class="meta">組長（三人團隊）｜2025.09 – 2026.11</p>
-              <p>帶領團隊完成可離線部署的 LLM 防護平台，自訓練中文注入分類器攔截 97% 攻擊。</p>
-            </li>
-            <li>
-              <h3>產學合作－次世代 DocAI 系統開發</h3>
-              <p class="meta">模型運維組｜2026.04 – 2026.11</p>
-              <p>開發 MLOps 模型整合治理平台，讓模型版本可追溯、評測結果可在相同條件下比較。</p>
-            </li>
-            <li>
-              <h3>國樂社</h3>
-              <p class="meta">團長兼學生指揮</p>
-              <p>負責樂曲詮釋、練習安排與公演籌劃；各聲部意見不同時居中協調，整合成全團一致的方向。</p>
-            </li>
-          </ol>
-          <h3 class="minor">其他學習</h3>
-          <ul class="plain">
-            <li>AI／LLM 技術工作坊（2026.02）：vLLM、LangChain、LangGraph、RAG，以及 Docling 與 OCR 文件處理。</li>
-            <li>深度學習課程：以 PyTorch、TensorFlow、Keras 實作 CNN 影像分類。</li>
-          </ul>
-        </section>
-
-        <section class="about-col" aria-labelledby="about-skills">
-          <h2 id="about-skills">技能</h2>
-          <dl class="skills">
-            <div><dt>LLM 應用</dt><dd>Ollama、vLLM、LangChain、LangGraph、LangFlow、RAG</dd></div>
-            <div><dt>LLM 安全</dt><dd>Presidio、mmBERT、LLM Guard</dd></div>
-            <div><dt>MLOps</dt><dd>MLflow、模型微調、超參數優化與排程</dd></div>
-            <div><dt>文件智能</dt><dd>IDP、Docling、OCR</dd></div>
-            <div><dt>深度學習</dt><dd>Python、PyTorch、TensorFlow、Keras</dd></div>
-            <div><dt>開發與部署</dt><dd>FastAPI、React、PostgreSQL、Docker、Linux、Git</dd></div>
-          </dl>
-        </section>
-
-        <section class="about-col" aria-labelledby="about-edu">
-          <h2 id="about-edu">學歷</h2>
-          <div class="edu">
-            <h3>國立臺中科技大學 資訊工程學系</h3>
-            <p class="meta">2023.09 – 至今｜四年級在讀</p>
-            <p class="edu-rank"><b>前 3%</b>歷年平均 90.58，全系 99 人中排名第 3</p>
-            <dl class="scores">
-              <div><dt>演算法</dt><dd>100</dd></div>
-              <div><dt>微積分</dt><dd>100</dd></div>
-              <div><dt>工程數學</dt><dd>99</dd></div>
-              <div><dt>離散數學</dt><dd>99</dd></div>
-              <div><dt>機率與統計</dt><dd>93</dd></div>
-              <div><dt>深度學習</dt><dd>92</dd></div>
-              <div><dt>線性代數</dt><dd>88</dd></div>
-            </dl>
-          </div>
-        </section>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">

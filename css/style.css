@@ -218,13 +218,19 @@ main {
   display: none;
 }
 
-/* 首頁 */
+/* 首頁：第一屏是個人介紹與專案卡片，往下是關於我 */
 
-.home {
+.home-top {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: clamp(28px, 5vh, 56px);
+  min-height: calc(100vh - var(--header-h) - 96px);
+}
+
+#projects,
+#about {
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .intro-kicker {
@@ -879,13 +885,17 @@ tbody tr:last-child > * {
 
 /* 關於我 */
 
+.about {
+  margin-top: 72px;
+}
+
 .about-head {
   margin-bottom: 28px;
 }
 
-.about-head h1 {
+.about-head h2 {
   margin-bottom: 8px;
-  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
 }
 
 .about-head p {
@@ -906,12 +916,14 @@ tbody tr:last-child > * {
   background: var(--panel);
 }
 
-.about-col h2 {
+.about-col h3 {
   margin-bottom: 16px;
   font-size: 1.15rem;
 }
 
-.about-col h3 {
+.about-col h4 {
+  margin: 0;
+  color: var(--ink-strong);
   font-size: 1rem;
 }
 
@@ -955,7 +967,7 @@ tbody tr:last-child > * {
   background: var(--cyan);
 }
 
-.minor {
+.about-col .minor {
   margin: 24px 0 10px;
 }
 
