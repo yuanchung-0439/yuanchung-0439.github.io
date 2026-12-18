@@ -362,8 +362,13 @@ main {
   font-weight: 600;
 }
 
+/* 學校、經歷、技能各占一行 */
+.intro-lead span {
+  display: block;
+}
+
 .intro-lead {
-  max-width: 36em;
+  max-width: 40em;
   margin: 12px 0 0;
   padding-left: 16px;
   border-left: 2px solid var(--violet);
@@ -1176,6 +1181,11 @@ tbody tr:last-child > * {
 
   .view {
     padding: 24px 16px 40px;
+  }
+
+  .intro-role,
+  .intro-lead {
+    font-size: 0.95rem;
   }
 
   .kpis,
