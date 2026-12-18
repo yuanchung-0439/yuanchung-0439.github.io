@@ -60,7 +60,7 @@
 模型經過多次微調後，常常說不清楚目前上線的是哪一版、它從哪個版本衍生、用了哪些參數，評測結果也散在各處。這個平台以 MLflow 為追蹤核心，把整條模型生命週期放進同一個地方：
 
 ```
-資料集登錄 → 微調訓練（LoRA） → MLflow 追蹤 → 評測（模型／RAG／OCR／提示詞） → 放行審核 → 模型登錄
+資料集登錄 → 微調訓練（全參數／SFT／DPO／LoRA／QLoRA） → MLflow 追蹤 → 評測（模型／RAG／OCR／提示詞） → 放行審核 → 模型登錄
                     ↑
         Optuna 超參數搜尋 ← Cron 排程
 ```
@@ -68,14 +68,15 @@
 - **版本可追溯**：每次微調的基礎模型、資料集版本、訓練參數與產出版本串成譜系，任何模型都能回頭查到來源。
 - **評測可比較**：四類評測的指標自動寫入 MLflow，不同版本在相同條件下並排比較。
 - **放行有證據**：模型登錄時附上評測結果作為放行證據，通過審核才能上線。
+- **多種訓練方法**：全參數、SFT、DPO、LoRA 與 QLoRA；QLoRA 在 NVIDIA GPU 以 bitsandbytes、在 Apple 晶片以 MLX 做 4-bit 訓練。
 - **訓練自動化**：Optuna 依搜尋空間產生多組試驗，Cron 排程定期執行評測與微調。
 
-`React` `TypeScript` `FastAPI` `PostgreSQL` `MLflow` `LoRA` `Optuna` `LangFlow`
+`React` `TypeScript` `FastAPI` `PostgreSQL` `MLflow` `PyTorch` `Transformers` `PEFT` `QLoRA` `DPO` `Optuna`
 
 ### CatalyFlow
 
 > 個人作品｜獨立開發｜2026.12
-> [操作展示（2 分 26 秒）](https://youtu.be/lKFSJK-Awcs)｜原始碼目前未公開
+> [原始碼](https://github.com/yuanchung-0439/CatalyFlow)｜[操作展示（2 分 26 秒）](https://youtu.be/lKFSJK-Awcs)
 
 在本機用積木拼出多 Agent 流程的平台。把一個 Agent 接到另一個 Agent 的工具口就是分工；模型全部走本機 Ollama，不需要任何雲端 API 金鑰。`./catalyflow up` 一行指令完成部署，評審模型替輸出打信心分數，低於門檻才送人審，新版本必須在同一份測試集上不退步才能上線。
 
