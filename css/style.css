@@ -198,7 +198,7 @@ code {
   text-decoration: none;
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   color: var(--bg);
   background: var(--cyan);
 }
@@ -364,8 +364,12 @@ main {
 
 .intro-lead {
   max-width: 36em;
-  margin: 0;
+  margin: 12px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--violet);
   color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.85;
 }
 
 .cards {
