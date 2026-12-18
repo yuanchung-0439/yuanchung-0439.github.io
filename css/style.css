@@ -362,7 +362,7 @@ main {
   font-weight: 600;
 }
 
-/* 學校、經歷、技能各占一行 */
+/* 學校、經歷各占一行，下方接技術標籤 */
 .intro-lead span {
   display: block;
 }
@@ -949,6 +949,16 @@ tbody tr:last-child > * {
   border: 1px solid var(--panel-border);
   border-radius: 999px;
   font-size: 0.88rem;
+}
+
+.hero-tags {
+  margin-top: 18px;
+}
+
+.hero-tags li {
+  border-color: rgba(94, 234, 212, 0.3);
+  background: rgba(94, 234, 212, 0.06);
+  color: var(--ink-strong);
 }
 
 /* 操作流程 */
