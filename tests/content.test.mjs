@@ -108,3 +108,10 @@ test('畫面隱藏只在 JS 啟用時生效', () => {
     for (const s of sel.split(',')) assert.match(s.trim(), /^(\.js\b|@media print)/, `「${s.trim()}」沒有限定在 .js 底下`);
   }
 });
+
+test('藍隊防禦的內容不使用「閘道」一詞', () => {
+  const blue = view('projects/blue-team') + view('') + view('about');
+  const lines = blue.split('\n').filter((l) => l.includes('閘道') && !l.includes('CatalyFlow'));
+  assert.deepEqual(lines, []);
+  assert.ok(!html.includes('藍隊防禦閘道'));
+});
